@@ -1,0 +1,15 @@
+---
+echo: false
+---
+
+::: {#captions-multi-paragraph}
+
+::: {#fig-cat}
+![](../../../images/cat.png){width="40%" fig-alt="Line drawing of a cat."}
+
+A line drawing of a cat.
+
+The drawing was made for this book.
+:::
+
+:::

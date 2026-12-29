@@ -34,8 +34,8 @@ We've split the rest of the chapter into five sections:
 - @sec-computational-troubleshooting covers what to do when output from code doesn't come out as you expect.
 
 Much of the control of computational output comes from code cell options.
-To help you navigate this, and other chapters, we list the most common code cell options in @tbl-figtab-ref.
-With one exception, we only list options common to both the `knitr` and `jupyter` engines.
+To help you navigate this chapter and others, we list the most common code cell options in @tbl-figtab-ref.
+With two exceptions, marked **knitr engine only**, we only list options common to both the `knitr` and `jupyter` engines.
 Use the [Quarto Code Cell Reference](https://quarto.org/docs/reference/cells/) for the full list of available options.
 
 
@@ -164,11 +164,13 @@ The most common options are:
 
 *  `fig-cap`/`tbl-cap`: The caption for the resulting figure or table. 
     Use standard YAML syntax for long strings (@sec-yaml-long-strings) if you need to break across lines, but ensure each line starts with `#|`.
+    With the `jupyter` engine, don't break a `tbl-cap` across lines: a `tbl-cap` that spans more than one `#|` line breaks the table (a multi-line `fig-cap` works).
+    Keep the table caption on one line, or use the fenced div syntax (@sec-fenced-div-computational).
 
 *  `fig-alt`: Alternative text for the resulting figure. There is no `tbl` equivalent, because tables are text-based and generally accessible to screen readers.
 
 ::: todo
-[CVW] Multi-line `fig-cap`/`tbl-cap` with YAML long strings is currently not true for the `jupyter` engine. Check on state of <https://github.com/quarto-dev/quarto-cli/issues/11290>.
+[CVW] Remove the `jupyter` caveat about multi-line `tbl-cap` once <https://github.com/quarto-dev/quarto-cli/issues/11290> is fixed. In Quarto 1.11.9, a multi-line `tbl-cap` (with `>` or `>-`) breaks the table with the `jupyter` engine, while a multi-line `fig-cap` works, and both work with `knitr`.
 :::
 
 For example, @fig-figures uses the same code as @fig-figure-quick but adds an identifier, caption, and alternative text with code cell options.
@@ -213,7 +215,7 @@ The caption here is prefaced by "Figure 1:" because the label started with `fig-
 ![Example output when @fig-figures is rendered.](images/figures-tables-basic-cell-options-figure.png){#fig-basic-cell-options-figure fig-alt="A scatterplot of penguin bill depth versus bill length, colored by species (Adelie, Chinstrap, Gentoo), with the caption 'Figure 1: Penguin bill length versus depth by species'."}
 
 @fig-tables demonstrates the same concept for tables.
-To caption a table use the `tbl-cap` option, 
+To caption a table, use the `tbl-cap` option, 
 and start the label with `tbl-` to make it cross-referenceable.
 
 
@@ -254,7 +256,7 @@ The table caption is prefaced by "Table 1:" because the label started with `tbl-
 
 ![Example output when @fig-tables is rendered.](images/figures-tables-basic-cell-options-table.png){#fig-basic-cell-options-table fig-alt="Rendered table with caption above it 'Table 1: Number of penguins sampled from each species in the Palmer Archipelago'."}
 
-### Fenced div syntax
+### Fenced div syntax {#sec-fenced-div-computational}
 
 For cross-referenceable figures and tables, fenced divs provide an alternative method for labeling and captioning. 
 Instead of using the code cell options `label` and `fig-cap`/`tbl-cap`, you set the identifier on a fenced div, and the caption as the last paragraph inside the fenced div.
@@ -343,7 +345,7 @@ The fenced div syntax is useful if you want long captions (@sec-long-captions), 
 
 ## Figures {#sec-computational-figures}
 
-In this section you'll learn about figure-specific options: figure size, format and resolution, and multiple figures.
+In this section, you'll learn about figure-specific options: figure size, format and resolution, and multiple figures.
 For figure alignment, see @sec-figure-alignment.
 Some of these controls are document options (set in your document header and applied to all figures), some are code cell options (applied to individual code cells), and others need to be configured directly in your plotting code.
 
@@ -358,7 +360,7 @@ How these values are applied depends on the engine:
     Many popular plotting packages, including seaborn, depend on matplotlib, and will respect these defaults.
     Some packages, like plotnine, don't use matplotlib defaults but do respect the environment variables Quarto sets: `QUARTO_FIG_WIDTH` and `QUARTO_FIG_HEIGHT`.
 
-The default values are format specific.
+The default values are format-specific.
 For example, the default figure size for `format: html` is 7 × 5 inches, 
 and for `format: typst` it is 5.5 × 3.5 inches.
 
@@ -400,8 +402,19 @@ To set the shape of a figure rather than its exact height, use `fig-asp`, the ra
 For example, `fig-asp: 0.618` with `fig-width: 6` gives a figure about 3.7 inches tall.
 If you set both `fig-asp` and `fig-height`, `fig-asp` wins.
 
-::: todo
-[MCR] Add a screenshot comparing the same plot at the default size and with custom `fig-width`/`fig-height` (e.g., the 4 × 6 example above) or `fig-asp`, in `html` output. Make the point that because the figure scales to the body width, a smaller `fig-width` makes text and points look larger, and `fig-height` changes the shape.
+@fig-figure-size-compare shows the plot at the default size and at 4 × 6 inches.
+Changing `fig-width` and `fig-height` changes the size and shape of the figure, but not the size of its text, which is set in points.
+So in a smaller figure, the text takes up more of the plot.
+If a figure is wider than its container, it scales down to fit, and its text shrinks with it.
+
+::: {#fig-figure-size-compare layout-ncol="2"}
+
+![Default, 7 × 5 inches](images/figures-tables-size-default.png){.border fig-alt="A stacked bar chart of penguin counts by island, colored by species, in a wide landscape shape."}
+
+![`fig-width: 4`, `fig-height: 6`](images/figures-tables-size-custom.png){.border fig-alt="The same stacked bar chart in a narrow portrait shape, taking up about half the width of the default version, with text and legend the same size as in the default version."}
+
+The same plot in `html` output at the default size for `format: html` and with custom `fig-width` and `fig-height`, shown at the same scale.
+
 :::
 
 #### `jupyter` 
@@ -425,7 +438,7 @@ sns.scatterplot(data=penguins, x="bill_length_mm", y="bill_depth_mm", hue="speci
 
 With no further adjustment, the size of the figure will reflect the default `fig-height` and `fig-width` document options.
 
-To change the size of the figure you change the matplotlib default plot size using `rcParams`:
+To change the size of the figure, change the matplotlib default plot size using `rcParams`:
 
 ````{.markdown .code-overflow-wrap}
 ```{python}
@@ -498,8 +511,16 @@ format:
 
 Like `fig-format`, you can set `fig-dpi` for all formats, or for all documents in a project with `_quarto.yml`.
 
-::: todo
-[MCR] Add a screenshot of a zoomed-in crop of the same figure at a low `fig-dpi` and at 300, or as PNG next to SVG, to show the difference in sharpness.
+@fig-figure-dpi-compare shows the difference resolution makes.
+
+::: {#fig-figure-dpi-compare layout-ncol="2"}
+
+![`fig-dpi: 48`](images/figures-tables-dpi-low.png){.border fig-alt="An enlarged corner of a scatterplot of penguin bill depth versus bill length. The points, axis labels, and tick labels are blurry."}
+
+![`fig-dpi: 300`](images/figures-tables-dpi-high.png){.border fig-alt="The same enlarged corner of the scatterplot, with sharp points, axis labels, and tick labels."}
+
+A zoomed-in part of the same figure saved at two resolutions and displayed at the same size. The low-resolution version is blurry.
+
 :::
 
 ### Multiple figures {#sec-multiple-figures}
@@ -573,7 +594,7 @@ You can learn more about this approach in @sec-figtab-layout.
 
 ## Tables {#sec-computational-tables}
 
-In this section you'll learn about table-specific options, in particular choosing a **table format**.
+In this section, you'll learn about table-specific options, in particular choosing a **table format**.
 For column alignment and widths, see @sec-table-column-alignment and @sec-table-column-widths.
 
 ### Table format
@@ -597,8 +618,16 @@ If it isn't, and you aren't sure which format you have produced, check the inter
 
 How Quarto handles each kind of table depends on the output format; see @sec-html-table-formats for `html` and @sec-typst-table-formats for `typst`.
 
-::: todo
-[MCR] Add a side-by-side screenshot of the same table rendered as a markdown table from code (`kable()`/`tabulate()`) and as an HTML table from gt/great_tables, in `html` output. The gt one could reuse `images/figures-tables-basic-cell-options-table.png`.
+@fig-table-format-compare shows the same table in both formats in `html` output.
+
+::: {#fig-table-format-compare layout-ncol="2"}
+
+![Markdown table, from `knitr::kable()`](images/figures-tables-table-format-markdown.png){.border fig-alt="A table of penguin counts by species (Adelie 151, Chinstrap 68, Gentoo 123) that spans the full width, with bold headers and striped rows in the document's style."}
+
+![HTML table, from `gt()`](images/figures-tables-basic-cell-options-table.png){.border fig-alt="The same penguin counts as a compact, centered table in gt's own style, with the caption 'Table 1: Number of penguins sampled from each species in the Palmer Archipelago'."}
+
+The same table produced as a markdown table and as an HTML table. Quarto styles the markdown table to match the document; gt applies its own styling to the HTML table.
+
 :::
 
 #### Markdown 
@@ -1039,9 +1068,9 @@ Markdown needs a blank line between blocks, such as a heading and the paragraph 
 R's `cat()` doesn't add any newlines itself, so end each piece with `\n\n` to make a blank line.
 Python's `print()` ends each line with one newline, and the extra `\n` adds the second one that makes a blank line.
 
-::: todo
-[MCR] Add a screenshot for at least one example in this section to show the rendered result
-:::
+@fig-raw-markdown-sections shows how these sections look in `html` output.
+
+![The sections generated by the loop above, in `html` output.](images/figures-tables-raw-markdown-sections.png){#fig-raw-markdown-sections .border .p-3 fig-alt="Three headings, Adelie penguins, Chinstrap penguins, and Gentoo penguins, each followed by a sentence giving the mean body mass: 3701, 3733, and 5076 grams."}
 
 To include figures or tables in the generated sections, output each plot or table inside the loop:
 
@@ -1142,7 +1171,7 @@ For example, if `x` is `"**Gentoo**"` (@tbl-raw-markdown-inline):
 
 Often you don't need `I()` or `Markdown()`: you can put the markdown around the inline code instead, for example wrapping it in `**` to make it bold.
 Inline code also works inside math and link URLs without them.
-They're for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:
+`I()` and `Markdown()` are for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:
 
 ::: {.panel-tabset group="language"}
 
@@ -1278,7 +1307,7 @@ Here are some strategies to help you isolate the source of the problem.
 
 Some packages are Quarto-aware (or `knitr`- or `jupyter`-aware), and will adjust their output based on the context of your document.
 Other packages aren't Quarto-aware but provide options that force a format or omit extraneous markup.
-Check the documentation for your chosen package to see if/how it supports Quarto, and what options are available.
+Check the documentation for your chosen package to see whether and how it supports Quarto, and what options are available.
 In R, look for how the package's objects print in knitr, through `knit_print()` (@sec-df-print-r); in Python, look for which versions of a result the package offers (@sec-df-print-python).
 
 #### Separate code from markdown
@@ -1295,7 +1324,7 @@ Then, introduce the layout back in, but use the fenced div approach (as outlined
 
 #### Do the translation yourself
 
-If you can't figure out why you aren't getting the right markdown, you can consider doing the translation yourself.
+If you can't figure out why you aren't getting the right markdown, consider doing the translation yourself.
 Instead of your code cell producing a figure or table, have it produce the markdown to include the figure or table.
 
 You'll need to set the code cell option `output: asis` to tell Quarto not to further process the output of your code cell (@sec-raw-markdown-cell).
@@ -1345,6 +1374,13 @@ You can use your intermediate markdown as a guide, but simplify as much as you c
 You have now eliminated the computational environment as a source of the problem, so it's possibly a Quarto problem.
 It's time to ask for help (@sec-ask-for-help).
 
-::: todo
-[CVW] Write a Wrap up section once the chapter is reworked into a broader "Computational Outputs" chapter.
-:::
+## Wrapping up
+
+In this chapter, you learned how to control the output of executable code cells.
+Code cell options such as `label`, `fig-cap`, `tbl-cap`, and `fig-alt` turn a plot or table into a captioned, cross-referenceable figure or table, and the fenced div syntax gives you the same result with more room for long or dynamic captions.
+For figures, you control the size, format, and resolution, partly with options and partly in your plotting code, depending on the engine.
+For tables, the package you use decides whether you get a markdown or an HTML table, and how it appears in each output format.
+Interactive output works in HTML formats, and you need a fallback for the others.
+With `output: asis`, `I()`, or `Markdown()`, your code can write the markdown of your document itself.
+
+When output doesn't look the way you expect, work through the steps in @sec-computational-troubleshooting: run the code interactively, examine the intermediate markdown, and reproduce the problem without code.

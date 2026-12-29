@@ -1,4 +1,4 @@
-::: {#tbl-perf .list-table}
+::: {#tbl-perf .list-table header-rows=1}
 Training performance 
 
 * - Algorithm

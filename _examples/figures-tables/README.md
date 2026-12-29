@@ -16,6 +16,13 @@ source("_examples/figures-tables/generate-screenshots.R")
 The script regenerates every image in its list and overwrites the files in `images/`.
 Review the changes with `git diff` before you commit them.
 
+To regenerate only some images, set `only_ids` to their IDs before you source the script:
+
+```r
+only_ids <- c("table-align", "dpi-low")
+source("_examples/figures-tables/generate-screenshots.R")
+```
+
 Do not render the examples with `quarto render` from the shell inside this directory.
 That uses your global R library, not renv, and fails if packages such as `palmerpenguins` are missing.
 The script uses `quarto::quarto_render()` for this reason.
@@ -37,6 +44,10 @@ For example, `column-screen` captures only the figure cell and 70 px of text abo
 To also capture an example in dark mode, add its `id` to `dark_ids`.
 The dark image is `images/figures-tables-{id}-dark.png`.
 The example document must set both a light and a dark theme.
+
+To show a detail at a larger size, add a row to the `zooms` table: the `crop` geometry, in ImageMagick's `WIDTHxHEIGHT+X+Y` form, and how much to enlarge it.
+The script crops and enlarges the screenshot after it takes it, with ImageMagick's `magick` command.
+`dpi-low` and `dpi-high` use this to compare the sharpness of the same plot at two resolutions.
 
 All screenshots use `width = 992` and `scale = 1`, to match the existing images.
 If you change these values, regenerate all of the images, so that the text size is the same in all of them.

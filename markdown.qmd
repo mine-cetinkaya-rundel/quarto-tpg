@@ -5,10 +5,10 @@ client: "ACME Corp"
 
 # Markdown {#sec-authoring}
 
-When we say "authoring" we mean the process of adding content to a Quarto document---literally, the things you write in a `.qmd` file.
-More specifically, this chapter focuses on what you put in the parts of your document that are interpreted as markdown---that is, everything that isn't the document header, or an executable code cell.
+When we say "authoring," we mean the process of adding content to a Quarto document---literally, the things you write in a `.qmd` file.
+More specifically, this chapter focuses on what you put in the parts of your document that are interpreted as markdown---that is, everything that isn't the document header or an executable code cell.
 
-Our goal is to give you a good overview of breadth of Quarto's authoring features, while delaying many of the details to later chapters of the book.
+Our goal is to give you a good overview of the breadth of Quarto's authoring features, while delaying many of the details to later chapters of the book.
 We also focus on syntax that is broadly supported across multiple output formats and cover specific format features where relevant in @sec-html, @sec-typst and @sec-presentations.
 
 We suggest reading through the chapter in its entirety on your first reading, and then referring back to specific sections as needed when authoring your own documents.
@@ -20,10 +20,13 @@ Quarto markdown inherits much of Pandoc's markdown syntax, but uses its own pars
 This means you can use familiar markdown syntax, though there are some differences from Pandoc.
 The rest of this chapter outlines the most useful Quarto markdown syntax.
 
+::: todo
+[MCR] Check "uses its own parser". I believe Quarto 1.x reads markdown with Pandoc's markdown reader (plus Quarto's own processing before and after), and the style guide says the same. Reword if that's right.
+:::
+
 While we distinguish between executable code cells and markdown in the source document, this distinction disappears after rendering.
 When cells execute, their output becomes markdown and is treated identically to other markdown content.
-Executable code cells produce block-level markdown, so you can only use them where block elements are allowed.
-For example, as list items, inside fenced divs, or inside table cells.
+Executable code cells produce block-level markdown, so you can only use them where block elements are allowed: for example, as list items, inside fenced divs, or inside table cells.
 You cannot use code cells inline with text or inside section headings.
 
 
@@ -66,14 +69,18 @@ Or you might add a class like `.unlisted` to exclude a section from the table of
 Attributes are a way to add metadata to markdown elements, usually inside curly braces `{}` after the element.
 Attributes are used extensively in Quarto to control the behavior or appearance of many elements.
 
-The types of thing you can add as attributes include:
+The types of things you can add as attributes include:
 
-* Identifiers (IDs), should be unique and start with `#`
+* Identifiers (IDs) start with `#` and should be unique
 * Classes start with `.`
-* Key-value pairs use `key='value'` syntax.
+* Key-value pairs use `key='value'` syntax
 
 The order of attributes matters: identifiers must come first, followed by classes, and then key-value pairs.
 
+:::
+
+::: todo
+[MCR] Check the claim that the order of attributes matters. Pandoc parses `{.cls #id key=v}` and `{key=v .c #i2}` the same as `{#id .cls key=v}` (tested with `quarto pandoc -t native`). If no Quarto feature depends on the order, say that identifier, classes, then key-value pairs is the conventional order instead.
 :::
 
 ## Paragraphs
@@ -94,7 +101,7 @@ Quarto ignores line breaks within a paragraph, which means you can wrap your tex
 Beyond plain text, @tbl-inline-text-elements summarizes the most common things you want to put inside a paragraph or heading: formatted text, links, cross-references, citations, math and footnotes.
 
 These elements are called **inline text elements**, because they are used inline with text, inside what are called **block elements** like paragraphs and headings.
-You can also use them inside many of the other block-level elements discussed in this chapter like as list items, inside tables, and inside callouts.
+You can also use them inside many of the other block-level elements discussed in this chapter, like list items, tables, and callouts.
 
 ::: {#tbl-inline-text-elements}
 
@@ -186,11 +193,11 @@ You can also use them inside many of the other block-level elements discussed in
     ```
 
 * - []{rowspan=2} **Cross-references** See @sec-crossreferences
-  - @fig-elephant
+  - @fig-cat
   -
 
     ``` markdown
-    @fig-elephant
+    @fig-cat
     ```
 
 * - @sec-authoring
@@ -232,7 +239,7 @@ You can also use them inside many of the other block-level elements discussed in
 :::
 
 
-Common syntax for inline text elements in Quarto markdown. TODO: Element column entries will span rows.
+Common syntax for inline text elements in Quarto markdown.
 :::
 
 
@@ -261,7 +268,7 @@ My numbered list:
 3. Third item
 ```
 
-The actual numbers you use doesn't matter---Quarto will renumber the list automatically. 
+The actual numbers you use don't matter---Quarto will renumber the list automatically. 
 You could use `1.` for every item if you prefer.
 
 List items can contain other block elements like paragraphs, code blocks, or even other lists. 
@@ -312,7 +319,7 @@ SELECT * FROM table;
 ````
 
 We prefer the second syntax since it's easier to add additional code block attributes.
-For example,  you might add `filename` which adds a header with the filename above the code block as shown in @fig-code-block-with-filename.
+For example, you might add `filename`, which adds a header with the filename above the code block as shown in @fig-code-block-with-filename.
 
 ::: {#fig-code-block-with-filename}
 ````markdown
@@ -347,10 +354,14 @@ Specifying a language that isn't supported will simply result in no syntax highl
 
 :::
 
+::: todo
+[MCR] Check the command for listing supported languages: `--list-highlight-style` lists highlighting styles (themes); `quarto pandoc --list-highlight-languages` lists languages.
+:::
+
 
 ## Tables {#sec-markdown-tables}
 
-The simplest way to add a table to a Quarto document is to create a **markdown pipe table**, however cells in a markdown pipe table cannot contain block content like multiple paragraphs, code cells, or lists.
+The simplest way to add a table to a Quarto document is to create a **markdown pipe table**; however, cells in a markdown pipe table cannot contain block content like multiple paragraphs, code cells, or lists.
 To have cells with complicated cell contents, you can use an alternative syntax called **list tables**.
 You can also use **HTML table syntax**, regardless of your target format, to create tables in Quarto documents.
 You won't usually write HTML syntax by hand, but it is a common output from computational packages that create tables.
@@ -374,7 +385,7 @@ For example, the table is given the ID `#tbl-perf` so it is numbered and can be 
 ::: 
 
 ::: {}
-![](images/markdown-tbl-perf.png){fig-alt="Rendered markdown output shows a table titled 'Table 1: Training Performance', with three columns: 'Model', 'Accuracy', and 'Time'. The table has four rows."}
+![](images/markdown-tbl-perf.png){fig-alt="Rendered markdown output shows a table captioned 'Table 1: Training performance', with three columns: 'Algorithm', 'Accuracy', and 'Time'. The rows are Random Forest (96.7%, 0.12s), Logistic Regression (81.2%, 0.08s), and Linear Regression (74.8%, 0.05s)."}
 :::
 
 Markdown syntax and rendered output for a markdown pipe table
@@ -384,12 +395,11 @@ Markdown syntax and rendered output for a markdown pipe table
 
 ### List tables
 
-TODO: Revisit this once the `list-tables` extension is bundled with Quarto.
-Specifically, where does the caption go.
-
 List tables use markdown list syntax to create tables where cells can contain multiple paragraphs, code cells, or lists.
 List tables need to be wrapped in a fenced div with the class `list-table`.
-Inside the div, each row is represented as list item, with each cell as an subitem.
+Inside the div, each row is represented as a list item, with each cell as a subitem.
+To give the table a caption, add a paragraph inside the div, before or after the list.
+To make the table cross-referenceable, add an identifier that starts with `tbl-` to the div.
 
 For example, to create the same table content as @fig-markdown-table using a list table, you would include the following in your document:
 
@@ -397,7 +407,7 @@ For example, to create the same table content as @fig-markdown-table using a lis
 {{< include _examples/markdown/tables/list-table.qmd >}}
 ````
 
-To include more complicated content in cells, like code blocks or formulas, include them as you would in normal markdown, but maintain indentation for the list structure, and the required white space for the content type:
+To include more complicated content in cells, like code blocks or formulas, include them as you would in normal markdown, but maintain indentation for the list structure, and the required whitespace for the content type:
 
 ````markdown
 {{< include _examples/markdown/tables/list-table-complicated.qmd >}}
@@ -419,7 +429,7 @@ As an example, to generate the same table as @fig-markdown-table with HTML, you 
 When the output from an executable code cell is a markdown or HTML table, 
 it will be included in your Quarto document.
 
-To add an identifier and caption to the table use the code cell options `label` and `tbl-cap` respectively:
+To add an identifier and caption to the table, use the code cell options `label` and `tbl-cap` respectively:
 
 ````markdown
 ```{{LANGUAGE}}
@@ -453,14 +463,14 @@ To include an image file in markdown you use the following syntax:
 ![](path/to/image.png)
 ```
 
-Where the path to the image is a path relative to the current document.
+The path to the image is relative to the current document.
 
 ::: {.callout-tip}
 
 ## Project relative paths 
 
 If you preface the path with `/`, it is interpreted as a path relative to the project root. 
-You'll learn more about project structure in [Projects](#sec-projects).
+You'll learn more about project structure in @sec-projects.
 
 :::
 
@@ -475,7 +485,7 @@ If your identifier starts with `fig-`, the image will be a cross-referenceable f
 ### From a code cell {#sec-computational-figure}
 
 If the output from an executable code cell is an image, it will be automatically included in your document.
-To add an identifier, caption, or alternative text use the code cell options `label`, `fig-cap`, and `fig-alt` respectively:
+To add an identifier, caption, or alternative text, use the code cell options `label`, `fig-cap`, and `fig-alt` respectively:
 
 ````markdown
 ```{{LANGUAGE}}
@@ -496,10 +506,10 @@ If you're new to TeX math, the [LaTeX Wikibook's Mathematics chapter](https://en
 Not all TeX math constructs are supported, but most of the common ones are. 
 The best way to know whether a particular construct is supported is to render and see.
 
-There are two ways to include math: **inline math**, using single `$`, appears within a line of text; while **display math**, using `$$` appears centered on its own line.
+There are two ways to include math: **inline math**, using single `$`, appears within a line of text, and **display math**, using `$$`, appears centered on its own line.
 @tbl-math-examples shows examples of both.
 
-To number and cross-reference a display equation, add an identifier starting with `eq-`, see @sec-crossreferences for more details.
+To number and cross-reference a display equation, add an identifier starting with `eq-`; see @sec-crossreferences for more details.
 
 ::: {#tbl-math-examples}
 
@@ -563,7 +573,7 @@ To share definitions between the documents in a project, put them in a file, for
 
 ### Theorems and proofs {#sec-theorems-proofs}
 
-To get special styling for theorems, proofs, and related blocks, wrap the block in a fenced div with an identifier that uses the appropriate prefix, see @tbl-theorem-prefixes.
+To get special styling for theorems, proofs, and related blocks, wrap the block in a fenced div with an identifier that uses the appropriate prefix (@tbl-theorem-prefixes).
 The block is numbered automatically and can be cross-referenced with `@`:
 
 ````{.markdown .code-overflow-wrap}
@@ -623,7 +633,11 @@ Apply Markov's inequality to $(X - \mu)^2$.
 ````
 
 The result is an unnumbered, non-cross-referenceable proof block.
-Similarly, `.remark` and `.solution` classes are available for unnumbered forms of `#rem` and `#sol`.
+Similarly, `.remark` and `.solution` classes are available for unnumbered forms of `rem-` and `sol-` blocks.
+
+::: todo
+[MCR] Check that the `prf-` prefix isn't supported under `format: pdf` (LaTeX) but is under `html` and `typst`, as the table and the paragraph above say.
+:::
 
 ## Cross-references {#sec-crossreferences}
 
@@ -636,7 +650,7 @@ To create a cross-reference you need to do two things:
 
 2. **Reference the element** elsewhere in your document using `@` followed by the identifier.
 
-@tbl-crossref-prefixes give examples of common elements, their prefixes and an example of adding the identifier as an attribute.
+@tbl-crossref-prefixes gives examples of common elements, their prefixes and an example of adding the identifier as an attribute.
 For computational outputs, like figures and tables generated from code cells, you add the identifier using the `label` code cell option.
 You can see an example for a table in @sec-computational-table, a figure in @sec-computational-figure, and many more details in @sec-figtab-crossref.
 
@@ -652,7 +666,7 @@ You can see an example for a table in @sec-computational-table, a figure in @sec
   - 
     
     ```` markdown
-    ![Caption](image.png){#fig-elephant}
+    ![Caption](image.png){#fig-cat}
     ````
 
 * - Table
@@ -706,7 +720,7 @@ You can see an example for a table in @sec-computational-table, a figure in @sec
     :::
     ````
 
-* - Callouts
+* - Callout
   - `nte-`, `tip-`, `wrn-`, `imp-`, `cau-`
   - 
 
@@ -736,20 +750,20 @@ Once labeled, you can cross-reference an element using the `@` syntax.
   - Markdown syntax
 
 * - Basic reference
-  - @fig-elephant
-  - `@fig-elephant`
+  - @fig-cat
+  - `@fig-cat`
 
 * - Custom prefix
-  - [Fig @fig-elephant]
-  - `[Fig @fig-elephant]`
+  - [Fig @fig-cat]
+  - `[Fig @fig-cat]`
 
 * - Number only
-  - [-@fig-elephant]
-  - `[-@fig-elephant]`
+  - [-@fig-cat]
+  - `[-@fig-cat]`
 
 * - Multiple references
-  - [@fig-elephant; @fig-panther]
-  - `[@fig-elephant; @fig-panther]`
+  - [@fig-cat; @fig-panther]
+  - `[@fig-cat; @fig-panther]`
 :::
 
 Examples of cross-reference syntax and their rendered output
@@ -758,7 +772,7 @@ Examples of cross-reference syntax and their rendered output
 For more details on cross-referencing specific element types, see the [Quarto documentation](https://quarto.org/docs/authoring/cross-references.html).
 
 ::: {.rendered layout-ncol="2"}
-![Elephant](images/elephant.png){#fig-elephant width="25%"}
+![Cat](images/cat.png){#fig-cat width="25%"}
 
 ![Panther](images/panther.png){#fig-panther width="25%"}
 
@@ -773,9 +787,9 @@ To do so you need:
 
 1.  A bibliographic data source, for example a BibLaTeX (`.bib`) or BibTeX (`.bibtex`) file.
 
-2.   A quarto document formatted with citations (see [Citation Markdown](#sec-citations)).
+2.  A Quarto document with citations, written with the syntax in @tbl-citation-syntax.
 
-Add a bibliography file to your document using the `bibliography` YAML metadata field. For example:
+Add a bibliography file to your document using the `bibliography` option in the document header. For example:
 
 ``` yaml
 ---
@@ -854,7 +868,7 @@ Automatically generated references section
 ::: 
 
 The appearance of the citations both inline and in the bibliography depends on the citation style as defined in a CSL file.
-By default, Quarto uses the [Chicago Manual of Style](https://chicagomanualofstyle.org/) author-date format, but you can provide a custom CSL file using the `csl` option field in your document header, for example:
+By default, Quarto uses the [Chicago Manual of Style](https://chicagomanualofstyle.org/) author-date format, but you can provide a custom CSL file using the `csl` option in your document header, for example:
 
 ``` yaml
 ---
@@ -878,7 +892,7 @@ A `.bib` file is a plain text file that contains bibliographic entries in a spec
 ```
 
 You can manage this file by hand, but usually you'll use something to manage it for you.
-You could have a reference management tool of choice export to `.bib`.
+You could have your reference management tool of choice export to `.bib`.
 Or, in the visual editor (@sec-visual-editor-positron, @sec-visual-editor-rstudio), you can use the "Add Citation" button in the toolbar.
 :::
 
@@ -890,10 +904,10 @@ When using `format: typst`, by default citation processing is handled directly b
 
 ## Footnotes {#sec-footnotes}
 
-The simplest syntax for footnotes uses a carat (`^`) followed by the footnote contents:
+The simplest syntax for footnotes uses a caret (`^`) followed by the footnote contents in square brackets:
 
 ```{.markdown .code-overflow-wrap}
-Here some text that needs a footnote.^[Here is the footnote contents.]
+Here is some text that needs a footnote.^[Here are the footnote contents.]
 ```
 
 However, for longer footnotes, or footnotes with multiple paragraphs, 
@@ -918,8 +932,8 @@ Long footnote syntax and rendered output
 **Fenced divs** are a component that Quarto uses extensively to create block-level regions of content with specific behaviors or styles.
 For example:
 
-* callout blocks (@sec-callouts) are specified as a fenced divs with a special class attribute,
-* a two column panel layout (@sec-layout) is specified using a fenced div with a key-value attribute, and
+* callout blocks (@sec-callouts) are specified as fenced divs with a special class attribute,
+* a two-column panel layout (@sec-layout) is specified using a fenced div with a key-value attribute, and
 * you can make an element cross-referenceable with an identifier attribute that starts with a special prefix.
 
 ::: callout-tip
@@ -969,7 +983,7 @@ More content inside the top-level div
 :::::
 ```
 
-The number of colons used to open and close a fenced div do not need to match,
+The number of colons used to open and close a fenced div does not need to match,
 but it can be useful to match them for readability.
 
 ::: {.callout-tip}
@@ -989,7 +1003,7 @@ Contents of the div.
 ## Callouts {#sec-callouts}
 
 Callouts are special fenced divs with one of the callout classes: `.callout-note`, `.callout-tip`, `.callout-warning`, `.callout-caution`, or `.callout-important`.
-They are typeset across formats to set their contents apart from the main document text, see @fig-callout-note.
+They are typeset across formats to set their contents apart from the main document text (@fig-callout-note).
 
 ::: {#fig-callout-note}
 ``` markdown
@@ -1065,7 +1079,7 @@ Content for the first column.
 :::
 
 ::: {}
-Content for the second column
+Content for the second column.
 :::
 :::::
 ````
@@ -1077,7 +1091,7 @@ Content for the first column.
 :::
 
 ::: {}
-Content for the second column
+Content for the second column.
 :::
 :::::
 ::: 
@@ -1152,9 +1166,13 @@ citation-location: margin
 
 These options work for both `format: html` and `format: typst`.
 
+::: todo
+[MCR] Check that `citation-location: margin` and `cap-location: margin` work in `format: typst`, not only `reference-location: margin`.
+:::
+
 ## Raw blocks {#sec-raw-blocks}
 
-Occasionally, you may need to directly add format specific syntax to your document.
+Occasionally, you may need to directly add format-specific syntax to your document.
 Raw blocks provide a way to do this that protects their contents from being processed by Quarto, and omits them from formats where they aren't relevant.
 
 A raw block begins with triple backticks followed by curly braces containing an equals sign (`=`) and the format name.
@@ -1176,10 +1194,10 @@ You'll see more examples of raw blocks in @sec-html-raw-html and @sec-typst-raw-
 
 Shortcodes are special commands that are replaced with specific content when the document is rendered.
 The shortcode syntax uses double curly braces and angle brackets: `{{< shortcode-name  >}}`.
-The shortcode name can by followed by additional arguments or key-value pairs.
+The shortcode name can be followed by additional arguments or key-value pairs.
 
 As an example, the `meta` shortcode inserts values from the document metadata into your document.
-@fig-meta-shortcode illustrates how you might use it to extract text you commonly replace, into a document option you set in your header.
+@fig-meta-shortcode illustrates how you might use it to keep text that changes between documents, like a client name, in a document option you set in your header.
 
 ::: {#fig-meta-shortcode}
 
@@ -1212,9 +1230,9 @@ The basic syntax is:
 {{{< include _content.qmd >}}}
 ```
 
-Where `_content.qmd` is the path to the file you want to include, 
+Here, `_content.qmd` is the path to the file you want to include, 
 relative to the current document.
-Files that contain content to include should be prefixed with an underscore (`_`) to ensure they are rendered on their own.
+Files that contain content to include should be prefixed with an underscore (`_`) so that they aren't rendered on their own.
 
 ::: {.callout-tip}
 

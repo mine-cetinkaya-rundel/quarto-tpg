@@ -39,7 +39,7 @@ We expect you'll turn to these chapters to solve particular tasks with your own 
 
 ### Markdown vs computational
 
-As you read this chapter you'll see examples of figures and tables that are produced in two ways: directly with markdown and computationally.
+As you read this chapter, you'll see examples of figures and tables that are produced in two ways: directly with markdown and computationally.
 @fig-figure-syntax reminds you of the syntax for figures, and @fig-table-syntax for tables. 
 
 ::: {#fig-figure-syntax}
@@ -303,6 +303,7 @@ Fenced div markdown table
 ```{LANGUAGE}
 # Code to generate a single table
 ```
+
 Caption
 :::
 ````
@@ -331,12 +332,8 @@ For example, using `fig-` gets you a "Figure X" regardless of the content.
 
 To refer to a figure or table, use `@` followed by the identifier (@fig-crossref-inline-syntax).
 When rendered, the cross-references are replaced with the figure or table counter and become links (@fig-crossref-inline-rendered).
-In HTML formats, hovering over the links also shows a preview of the figure or table.
+In HTML formats, hovering over the links also shows a preview of the figure or table (@fig-html-crossrefs-hover); @sec-html-reference-popups shows how to turn these previews off.
 For variations on this syntax, like customizing the prefix or showing only the number, see @tbl-crossref-examples.
-
-::: todo
-[MCR] Add a screenshot of the hover preview for a cross-reference in `html` output, e.g., the popup over a "Figure 1" link. Consider whether it belongs here or in `@sec-html-reference-popups`, with a link from the other.
-:::
 
 ::: {#fig-crossref-inline layout-ncol="2"}
 
@@ -377,7 +374,7 @@ For example, here the parent div has the identifier `fig-animals` and contains t
 ```{.markdown .code-overflow-wrap}
 ::: {#fig-animals}
 
-![Elephant](images/elephant.png){#fig-elephant fig-alt="Line drawing of an elephant."}
+![Cat](images/cat.png){#fig-cat fig-alt="Line drawing of a cat."}
 
 ![Panther](images/panther.png){#fig-panther fig-alt="Line drawing of a panther."}
 
@@ -385,11 +382,11 @@ Two animals.
 :::
 ```
 
-Use `@fig-animals` to refer to the whole figure ("Figure 1"), and `@fig-elephant` to refer to one part ("Figure 1 (a)").
+Use `@fig-animals` to refer to the whole figure ("Figure 1"), and `@fig-cat` to refer to one part ("Figure 1 (a)").
 The captions of the children become sub-captions.
 @fig-sub-references-rendered shows the result, with a sentence that uses both cross-references.
 
-![The `fig-animals` example in `html` output. The sub-figures are labeled (a) and (b), and the sub-reference renders as "Figure 1 (a)".](images/figures-tables-sub-references.png){#fig-sub-references-rendered .border .p-3 fig-alt="A rendered figure with a line drawing of an elephant captioned '(a) Elephant' above a line drawing of a panther captioned '(b) Panther', and the overall caption 'Figure 1: Two animals.' Below it, the text 'Figure 1 shows two animals. Figure 1 (a) is an elephant.' with both references as links."}
+![The `fig-animals` example in `html` output. The sub-figures are labeled (a) and (b), and the sub-reference renders as "Figure 1 (a)".](images/figures-tables-sub-references.png){#fig-sub-references-rendered .border .p-3 fig-alt="A rendered figure with a line drawing of a cat captioned '(a) Cat' above a line drawing of a panther captioned '(b) Panther', and the overall caption 'Figure 1: Two animals.' Below it, the text 'Figure 1 shows two animals. Figure 1 (a) is a cat.' with both references as links."}
 
 When the children become more complicated, we recommend using an explicit fenced div for each one.
 For example, the general structure becomes:
@@ -480,9 +477,21 @@ A caption must be one paragraph.
 If you leave a blank line in the caption, Quarto uses only the last paragraph as the caption, and puts the earlier paragraphs in the body of the figure or table.
 :::
 
-::: todo
-[MCR] Add a screenshot showing what goes wrong with a multi-paragraph caption: the earlier paragraphs rendered in the body of the figure, and only the last paragraph as the caption.
+For example, this figure has a blank line in its caption:
+
+````{.markdown .code-overflow-wrap}
+::: {#fig-cat}
+![](cat.png){width="40%" fig-alt="Line drawing of a cat."}
+
+A line drawing of a cat.
+
+The drawing was made for this book.
 :::
+````
+
+@fig-multi-paragraph-caption shows the result: the first paragraph of the caption ends up in the body of the figure, under the image.
+
+![A caption with a blank line in `html` output. Only the last paragraph becomes the caption.](images/figures-tables-captions-multi-paragraph.png){#fig-multi-paragraph-caption .border .p-3 fig-alt="A line drawing of a cat, with the text 'A line drawing of a cat.' centered below it in the body text style, and below that, the caption 'Figure 1: The drawing was made for this book.'"}
 
 ### Dynamic captions {#sec-dynamic-captions}
 
@@ -525,7 +534,7 @@ A dynamic caption that uses inline code.
 By default, figure captions are placed below figures and table captions are placed above tables.
 You can control this placement for figures and tables separately with the `fig-cap-location` and `tbl-cap-location` options, or use `cap-location` to control both.
 Available values for these options are `top`, `bottom`, and `margin` as illustrated for a table in @fig-cap-location.
-The `margin` value applies only to formats that have a margin, such as `html` and `typst` (@sec-layout).
+The `margin` value applies only to formats that have a margin, such as `html` and `typst` (@sec-column-classes).
 
 ::: {#fig-cap-location}
 
@@ -710,7 +719,7 @@ Inline reference
 A table caption and cross-reference with the custom title, prefix, numbering, and delimiter.
 :::
 
-To apply these options to all documents in a project set them in `_quarto.yml`.
+To apply these options to all documents in a project, set them in `_quarto.yml`.
 
 ::: {.callout-tip}
 ## Custom cross-reference types
@@ -920,7 +929,7 @@ For example, `layout="[40,-20,40]"` puts a 20% gap between two items.
 
 ### Alignment in a panel {#sec-panel-alignment}
 
-Items in a row are frequently different heights, for example, a tall figure next to a short table.
+Items in a row often have different heights, for example, a tall figure next to a short table.
 Use `layout-valign` to set the vertical alignment of the items in each row: `top`, `center`, or `bottom` (@fig-panel-valign).
 
 ::::::: {#fig-panel-valign}
@@ -1026,9 +1035,16 @@ To set the width of a figure in the document, add a `width` attribute with a per
 ```
 
 This scales the display of the figure; the image itself is unchanged.
+@fig-figure-width shows the same image with and without `width="50%"`.
 
-::: todo
-[MCR] Add a screenshot of the same image at its natural width and with `width="50%"`.
+::: {#fig-figure-width layout-ncol="2"}
+
+![](images/figures-tables-width-default.png){.border fig-alt="A line drawing of a cat that fills the full width of the body column, labeled 'No width'."}
+
+![](images/figures-tables-width-50.png){.border fig-alt="The same line drawing of a cat at half the width of the body column, labeled 'width=\"50%\"'."}
+
+The same image, 1024 pixels wide, in `html` output: on the left with no `width`, so it scales down to fit the body column, and on the right with `width="50%"`.
+
 :::
 
 ::: callout-note
@@ -1141,9 +1157,9 @@ This list table has the same alignment as the pipe table above:
 {{< include _examples/markdown/tables/list-table-align.qmd >}}
 ````
 
-::: todo
-[MCR] Add a screenshot of the rendered table with left-, center-, and right-aligned columns. The pipe table and list table examples render the same, so one screenshot covers both.
-:::
+Both tables render as in @fig-table-align.
+
+![The pipe table and list table above in `html` output, with the first column aligned left, the second centered, and the third aligned right.](images/figures-tables-table-align.png){#fig-table-align .border .p-3 fig-alt="A table with columns Algorithm, Accuracy, and Time, and rows for Random Forest, Logistic Regression, and Linear Regression. The Algorithm column is aligned left, the Accuracy column is centered, and the Time column is aligned right."}
 
 For a table from a code cell, there is no code cell option for column alignment.
 Instead, set the alignment with the function that makes the table.
@@ -1226,9 +1242,10 @@ This table gives the first column 80% of the width, and the other two columns 10
 {{< include _examples/markdown/tables/markdown-table-colwidths.md >}}
 ````
 
-::: todo
-[MCR] Add a screenshot of the rendered 80/10/10 table. Consider pairing it with the rendered gt/great_tables example (`tab_options()` + `cols_width()`) below, to show markdown and HTML tables reaching the same layout in different ways.
-:::
+@fig-table-colwidths shows the result.
+Compare it with @fig-table-align, the same table without `tbl-colwidths`, where the widths depend on the content.
+
+![The pipe table above in `html` output, with column widths of 80%, 10%, and 10%.](images/figures-tables-table-colwidths.png){#fig-table-colwidths .border .p-3 fig-alt="The same table of algorithms, with a wide Algorithm column that takes up most of the table and two narrow Accuracy and Time columns at the right."}
 
 For a list table, you can add the same `tbl-colwidths` attribute to the `.list-table` div.
 Or, use the list table attribute `widths`, with a comma-separated list of widths:
@@ -1439,7 +1456,7 @@ To hide one of them in those formats, wrap it in a `::: {.content-visible when-f
 
 The `.light-content` and `.dark-content` classes work on any element, not only images.
 
-## Wrapping Up
+## Wrapping up
 
 You now know how to cross-reference, caption, lay out, and position any figure or table, whether it comes from markdown or code.
 But when code produces the output, some things are decided before Quarto ever sees it, like the size of a plot, the format of a table, or the styling a package adds.

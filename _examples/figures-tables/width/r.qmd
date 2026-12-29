@@ -1,0 +1,11 @@
+---
+echo: false
+---
+
+::: {#width-default}
+![No `width`](../../../images/cat.png){fig-alt="Line drawing of a cat."}
+:::
+
+::: {#width-50}
+![`width="50%"`](../../../images/cat.png){width="50%" fig-alt="Line drawing of a cat."}
+:::

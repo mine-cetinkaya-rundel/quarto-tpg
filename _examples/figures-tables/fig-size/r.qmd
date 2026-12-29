@@ -1,0 +1,26 @@
+---
+echo: false
+---
+
+```{r}
+#| message: false
+{{< include ../_code-snippets/setup.R >}}
+```
+
+::: {#size-default}
+
+```{r}
+{{< include ../_code-snippets/island-bar.R >}}
+```
+
+:::
+
+::: {#size-custom}
+
+```{r}
+#| fig-width: 4
+#| fig-height: 6
+{{< include ../_code-snippets/island-bar.R >}}
+```
+
+:::

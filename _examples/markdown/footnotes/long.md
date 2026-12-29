@@ -1,9 +1,9 @@
 Here is some text that needs a long footnote.[^longnote]
 
-[^longnote]: Here's the footnote contents with multiple blocks.
+[^longnote]: Here are the footnote contents, with multiple blocks.
 
     Subsequent paragraphs are indented to show that they
-belong to the previous footnote.
+    belong to the previous footnote.
 
     ```{.r}
     # Some code

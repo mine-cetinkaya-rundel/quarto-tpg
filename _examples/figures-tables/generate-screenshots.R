@@ -3,6 +3,10 @@
 #
 # Run from the project root in an R session (so renv is used):
 #   source("_examples/figures-tables/generate-screenshots.R")
+#
+# To regenerate only some images, set `only_ids` first, for example:
+#   only_ids <- c("table-align", "dpi-low")
+#   source("_examples/figures-tables/generate-screenshots.R")
 
 library(here)
 library(fs)
@@ -10,7 +14,7 @@ library(dplyr)
 
 source(here("R", "htmlshot.R"))
 
-source_dir <- here("_examples", "figure-table")
+source_dir <- here("_examples", "figures-tables")
 image_dir <- here("images")
 
 # Input list of file, ID pairs
@@ -33,6 +37,17 @@ screenshots <- tribble(
   "captions/location-bottom.qmd", "captions-location-bottom",
   "captions/location-margin.qmd", "captions-location-margin",
   "light-dark/r.qmd",             "light-dark",
+  "captions/multi-paragraph.qmd", "captions-multi-paragraph",
+  "width/r.qmd",                  "width-default",
+  "width/r.qmd",                  "width-50",
+  "tables/r.qmd",                 "table-align",
+  "tables/r.qmd",                 "table-colwidths",
+  "tables/r.qmd",                 "table-format-markdown",
+  "fig-size/r.qmd",               "size-default",
+  "fig-size/r.qmd",               "size-custom",
+  "fig-dpi/r.qmd",                "dpi-low",
+  "fig-dpi/r.qmd",                "dpi-high",
+  "raw-markdown/r.qmd",           "raw-markdown-sections",
 )
 
 # Also capture these in dark mode, as images/figures-tables-{id}-dark.png.
@@ -45,6 +60,20 @@ overrides <- tribble(
   ~id,             ~selector,                ~expand,
   "column-screen", "#column-screen > .cell", c(70, 0, 70, 0),
 )
+
+# Crop part of an image and enlarge it, to compare sharpness (ImageMagick
+# geometry: width x height + x offset + y offset, in screenshot pixels)
+# fmt: skip
+zooms <- tribble(
+  ~id,        ~crop,           ~zoom,
+  "dpi-low",  "270x290+0+0",   "200%",
+  "dpi-high", "270x290+0+0",   "200%",
+)
+
+
+if (exists("only_ids")) {
+  screenshots <- filter(screenshots, id %in% only_ids)
+}
 
 screenshots <- screenshots |>
   left_join(overrides, by = "id") |>
@@ -88,4 +117,10 @@ for (i in seq_len(nrow(screenshots))) {
       scale = 1
     )
   )
+}
+
+for (i in which(screenshots$id %in% zooms$id)) {
+  z <- zooms[zooms$id == screenshots$id[i], ]
+  f <- screenshots$filename[i]
+  system2("magick", c(f, "-crop", z$crop, "+repage", "-resize", z$zoom, f))
 }

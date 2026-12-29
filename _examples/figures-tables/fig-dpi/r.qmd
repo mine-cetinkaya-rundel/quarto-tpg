@@ -1,0 +1,32 @@
+---
+echo: false
+fig-width: 4
+fig-height: 3
+---
+
+```{r}
+#| message: false
+{{< include ../_code-snippets/setup.R >}}
+```
+
+::: {#dpi-low}
+
+```{r}
+#| fig-dpi: 48
+#| fig-retina: 1
+#| out-width: 384px
+{{< include ../_code-snippets/bill-scatter.R >}}
+```
+
+:::
+
+::: {#dpi-high}
+
+```{r}
+#| fig-dpi: 300
+#| fig-retina: 1
+#| out-width: 384px
+{{< include ../_code-snippets/bill-scatter.R >}}
+```
+
+:::

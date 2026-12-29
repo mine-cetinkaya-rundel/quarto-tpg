@@ -1,0 +1,26 @@
+---
+echo: false
+---
+
+```{r}
+#| message: false
+{{< include ../_code-snippets/setup.R >}}
+```
+
+::: {#raw-markdown-sections}
+
+```{r}
+#| output: asis
+for (sp in levels(penguins$species)) {
+  cat("###", sp, "penguins\n\n")
+
+  group <- penguins[penguins$species == sp, ]
+  cat(
+    "Mean body mass:",
+    round(mean(group$body_mass_g, na.rm = TRUE)),
+    "grams.\n\n"
+  )
+}
+```
+
+:::

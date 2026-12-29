@@ -1,0 +1,28 @@
+---
+echo: false
+---
+
+```{r}
+#| message: false
+{{< include ../_code-snippets/setup.R >}}
+```
+
+::: {#table-align}
+
+{{< include ../../markdown/tables/markdown-table-align.md >}}
+
+:::
+
+::: {#table-colwidths}
+
+{{< include ../../markdown/tables/markdown-table-colwidths.md >}}
+
+:::
+
+::: {#table-format-markdown}
+
+```{r}
+{{< include ../_code-snippets/species-count-markdown.R >}}
+```
+
+:::
