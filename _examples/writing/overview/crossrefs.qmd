@@ -1,8 +1,8 @@
 ::: {#xref}
-See @fig-elephant and @tbl-perf.
+See @fig-cat and @tbl-perf.
 :::
 
-![Elephant](images/elephant.png){#fig-elephant width="25%"}
+![Cat](images/cat.png){#fig-cat width="25%"}
 
 | Algorithm         | Accuracy |
 |-------------------|----------|

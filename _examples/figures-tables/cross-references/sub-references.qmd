@@ -8,13 +8,13 @@ include-in-header:
 
 ::: {#fig-animals}
 
-![Elephant](../../../images/elephant.png){#fig-elephant fig-alt="Line drawing of an elephant."}
+![Cat](../../../images/cat.png){#fig-cat fig-alt="Line drawing of a cat."}
 
 ![Panther](../../../images/panther.png){#fig-panther fig-alt="Line drawing of a panther."}
 
 Two animals.
 :::
 
-@fig-animals shows two animals. @fig-elephant is an elephant.
+@fig-animals shows two animals. @fig-cat is a cat.
 
 :::

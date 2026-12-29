@@ -1,1 +1,1 @@
-![Elephant](images/elephant.png){#fig-elephant width="25%"}
+![Cat](images/cat.png){#fig-cat width="25%"}

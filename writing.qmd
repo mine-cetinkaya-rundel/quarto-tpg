@@ -151,7 +151,7 @@ For a quick tour, @tbl-writing-quick-reference shows an example of each feature,
   - ![](images/writing-overview-tables.png){.border width="100%" fig-alt="A rendered table captioned Table 1: Training performance, with columns Algorithm and Accuracy and two rows: Random Forest, 96.7%, and Linear Regression, 74.8%."}
 
 * - **Figures**, @sec-markdown-figures
-  - ![](images/writing-overview-figures.png){.border width="100%" fig-alt="A rendered line drawing of an elephant, centered, with the caption Figure 1: Elephant below it."}
+  - ![](images/writing-overview-figures.png){.border width="100%" fig-alt="A rendered line drawing of a cat, centered, with the caption Figure 1: Cat below it."}
 
 * - **Math**, @sec-equations
   - ![](images/writing-overview-math.png){.border width="100%" fig-alt="The text The formula is:, followed by the equation E equals m c squared, typeset and centered on its own line."}
@@ -169,7 +169,7 @@ For a quick tour, @tbl-writing-quick-reference shows an example of each feature,
   - ![](images/writing-overview-callouts.png){.border width="100%" fig-alt="A rendered note callout with a blue left border and an information icon. The light blue header reads Types of callout, and the body reads: There are five types of callouts, including: note, tip, warning, caution, and important, with each type in a monospace font."}
 
 * - **Layout**, @sec-layout
-  - ![](images/writing-overview-layout.png){.border width="100%" fig-alt="Two line drawings side by side: an elephant on the left captioned (a) Elephant, and a panther on the right captioned (b) Panther. Below both, the shared caption Figure 1: Two animals side-by-side."}
+  - ![](images/writing-overview-layout.png){.border width="100%" fig-alt="Two line drawings side by side: a cat on the left captioned (a) Cat, and a panther on the right captioned (b) Panther. Below both, the shared caption Figure 1: Two animals side-by-side."}
 
 :::
 

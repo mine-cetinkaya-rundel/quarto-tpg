@@ -1,5 +1,5 @@
 ::: {#fig-animals layout-ncol=2}
-![Elephant](images/elephant.png){#fig-elephant width="40%"}
+![Cat](images/cat.png){#fig-cat width="40%"}
 
 ![Panther](images/panther.png){#fig-panther width="40%"}
 

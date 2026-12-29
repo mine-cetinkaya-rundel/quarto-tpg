@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Line drawing of a cat, in the style of panther.png. Source for cat.png,
+       which is this SVG rendered at 1024 x 1024 with headless Chrome. -->
+  <rect width="1024" height="1024" fill="#ffffff"/>
+  <g fill="none" stroke="#3a3a3a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <!-- tail, drawn first so the body outline sits on top -->
+    <path d="M 684 878 C 820 884 892 800 862 700 C 842 636 780 640 792 694"/>
+    <!-- body -->
+    <path d="M 430 468 C 338 556 300 748 334 878 Q 512 912 690 878 C 724 748 686 556 594 468"/>
+    <!-- front legs -->
+    <path d="M 458 640 L 452 846"/>
+    <path d="M 566 640 L 572 846"/>
+    <!-- paws -->
+    <path d="M 398 884 Q 400 846 446 846 Q 492 846 494 884"/>
+    <path d="M 530 884 Q 532 846 578 846 Q 624 846 626 884"/>
+    <!-- head and ears -->
+    <path d="M 370 232 L 384 92 L 470 186 Q 512 172 554 186 L 640 92 L 654 232
+             C 702 292 700 400 630 452 Q 512 512 394 452 C 324 400 322 292 370 232 Z"/>
+    <!-- mouth -->
+    <path d="M 512 392 Q 512 418 482 422"/>
+    <path d="M 512 392 Q 512 418 542 422"/>
+    <!-- whiskers -->
+    <path d="M 428 392 L 318 376"/>
+    <path d="M 428 412 L 324 430"/>
+    <path d="M 596 392 L 706 376"/>
+    <path d="M 596 412 L 700 430"/>
+  </g>
+  <g fill="#3a3a3a">
+    <!-- eyes -->
+    <ellipse cx="448" cy="318" rx="18" ry="27"/>
+    <ellipse cx="576" cy="318" rx="18" ry="27"/>
+    <!-- nose -->
+    <path d="M 490 366 L 534 366 L 512 392 Z" stroke="#3a3a3a" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+</svg>

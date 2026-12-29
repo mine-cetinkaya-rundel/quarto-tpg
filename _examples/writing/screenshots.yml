@@ -27,13 +27,13 @@
   selector: '#xref'
   expand: 8
   width: 500
-  generated: '2026-11-20T21:36:37Z'
+  generated: '2026-12-10T16:17:23Z'
 - image: writing-overview-figures.png
   source: _examples/writing/overview/figures.qmd
   selector: main
   expand: 8
   width: 500
-  generated: '2026-11-20T21:34:52Z'
+  generated: '2026-12-10T16:17:25Z'
 - image: writing-overview-footnotes.png
   source: _examples/writing/overview/footnotes.qmd
   selector: main
@@ -51,7 +51,7 @@
   selector: main
   expand: 8
   width: 800
-  generated: '2026-11-20T21:45:45Z'
+  generated: '2026-12-10T16:17:26Z'
 - image: writing-overview-links.png
   source: _examples/writing/overview/links.qmd
   selector: main
