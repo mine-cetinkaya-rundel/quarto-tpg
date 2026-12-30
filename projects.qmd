@@ -22,7 +22,8 @@ In this chapter, you'll learn about Quarto projects: a way to organize collectio
 
 You'll start by learning what a Quarto project is (@sec-overview), how to create one or turn an existing folder into one, and how the project root affects the paths you write (@sec-project-root).
 You'll then see how working with a project differs from working with single files, and how to render all or part of a project (@sec-render-a-project).
-Finally, you'll learn how to set project-level options (@sec-project-options) and common metadata shared by the documents in the project (@sec-common-metadata).
+Next, you'll learn how to set project-level options (@sec-project-options) and common metadata shared by the documents in the project (@sec-common-metadata).
+Finally, you'll see how to publish a project and keep it under version control, and the shortcuts RStudio and Positron offer for working with projects (@sec-projects-tools).
 
 ## What is a Quarto project? {#sec-overview}
 
@@ -104,16 +105,7 @@ You'll learn more about the `website` type in @sec-websites.
 
 You'll learn about a few more project-level options in @sec-project-options and about setting common document options in @sec-common-metadata.
 
-::: {.callout-tip}
-
-## RStudio projects
-
-The file that identifies a folder as a Quarto project, `_quarto.yml`, is distinct from the file that identifies a folder as an RStudio project, `folder_name.Rproj`. 
-However, in practice the concept of what makes a folder a "project" is the same, and folders are often both a Quarto project and an RStudio project, and include both files.
-
-:::
-
-## Create a project
+## Create a project {#sec-projects-create}
 
 You've already seen how you can create a project in an existing directory by adding the file `_quarto.yml`. 
 You can also create a project in a new directory using the `quarto create` command:
@@ -171,6 +163,7 @@ ds-project/
 ├── _quarto.yml
 ├── 01-import.qmd
 ├── 02-visualize.qmd
+├── README.md
 ├── data/
 │   ├── provenance.qmd
 │   └── records.csv
@@ -242,11 +235,10 @@ You can also specify exactly what you do and do not want rendered with the `rend
 To preview a project when using the `default` project type, you must specify a file:
 
 ```{.bash filename="Terminal"}
-quarto preview index.qmd
+quarto preview 01-import.qmd
 ```
 
 Quarto will render just enough of the project to display the requested document and open a preview. 
-As you interact with the preview, for example by following a link from one document to another, Quarto will render any additional files as needed.
 
 ## Project configuration --- `_quarto.yml`
 
@@ -256,22 +248,19 @@ Here's a typical example:
 
 ```{.yaml filename="_quarto.yml"}
 project:                         #<1>
-  type: website                  #<1>
-  title: "Quarterly Reports"     #<1>
+  type: default                  #<1>
+  title: Data Exploration        #<1>
 
-website:                         #<2>
-  navbar:                        #<2>
-    search: true                 #<2>
+author: Soraya Drake             #<2>
 
-echo: false                      #<3>
-
-format:                          #<3>
-  html:                          #<3>
-    toc: true                    #<3>
+format:                          #<2>
+  html:                          #<2>
+    toc: true                    #<2>
 ```
 1. Project-level options are set under `project`. You'll learn more about these in @sec-project-options.
-2. Options specific to the project type are set under the option that matches the type, for example `website`. You'll learn about the `website` options in @sec-websites.
-3. Document-level defaults that apply to all documents in the project. You'll learn more about these below in @sec-common-metadata.
+2. Document-level defaults that apply to all documents in the project. You'll learn more about these below in @sec-common-metadata.
+
+Some project types also have options of their own, set under an option that matches the type, like `website`. You'll see an example in @sec-project-options.
 
 If you're curious what a more complicated `_quarto.yml` looks like, look at the [`_quarto.yml` file on GitHub](https://github.com/mine-cetinkaya-rundel/quarto-tpg/blob/main/_quarto.yml) for the project that builds this book.
 
@@ -282,7 +271,7 @@ Project-level options are set under the `project` option. You've already seen th
 ``` {.yaml filename="_quarto.yml"}
 project:
   type: default
-  title: Data Exploration 
+  title: Data Exploration
 ```
 
 Another commonly set option is `output-dir`, which specifies a location for rendered output.
@@ -452,7 +441,7 @@ Using `_quarto.yml` can help reduce duplication in the metadata of your document
 
 ## Publishing projects
 
-As well as a single document, you can publish a whole Quarto project.
+As well as a single document (@sec-publish-web), you can publish a whole Quarto project.
 From the project directory, run `quarto publish` without specifying a filename:
 
 ``` {.bash filename="Terminal"}
@@ -477,6 +466,8 @@ You'll learn more about that in @sec-websites.
 
 :::
 
+You'll learn more about publishing websites, including where to host them, in @sec-website-publish.
+
 ## Version control
 
 Since `.qmd` files are plain text, they are ideal for storing in a version control system like Git.
@@ -495,11 +486,11 @@ You should generally commit any changes Quarto makes to `.gitignore`.
 
 ### Output files and directories
 
-In general, you don't need to commit rendered document files or the output directory (e.g. `_site/` for websites, `_book/` for books, `_manuscript/` for manuscripts, or the folder you set with `output-dir`) because you can always recreate them by rendering.
+In general, you don't need to commit rendered document files or the output directory (e.g., `_site/` for websites, `_book/` for books, `_manuscript/` for manuscripts, or the folder you set with `output-dir`) because you can always recreate them by rendering.
 However, there are some circumstances where it makes sense to commit them:
 
 -   You are producing stand-alone files and the hosted repo is the venue for sharing them.
-    Including stand-alone files (e.g. PDF or Word documents) in a repo can make for a large repository, and diffs on them aren't usually very useful, but it can make sense if you need to easily grab, or link to, old versions of documents.
+    Including stand-alone files (e.g., PDF or Word documents) in a repo can make for a large repository, and diffs on them aren't usually very useful, but it can make sense if you need to easily grab, or link to, old versions of documents.
 
 -   You are directly hosting web content from your repository, for example via the `docs/` folder on GitHub, or with Git-backed hosting from Netlify.
 
@@ -510,11 +501,20 @@ You can read more about them for your tool in this section.
 
 ### RStudio
 
+::: {.callout-tip}
+
+## RStudio projects
+
+The file that identifies a folder as a Quarto project, `_quarto.yml`, is distinct from the file that identifies a folder as an RStudio project, `folder_name.Rproj`. 
+However, in practice the concept of what makes a folder a "project" is the same, and folders are often both a Quarto project and an RStudio project, and include both files.
+
+:::
+
 #### Creating a project
 
 You can create a new project in RStudio using **File** > **New Project**. Select **New Directory**, then a project type: **Quarto Project**, **Quarto Website**, **Quarto Blog**, **Quarto Book**, or **Quarto Manuscript**.
 
-The New Project wizard also provides options to initialize a [git](https://git-scm.com/) repository and to set up an environment for your packages: an [renv](https://rstudio.github.io/renv/) environment for R or, if you choose the Jupyter engine, a Python virtual environment (venv) seeded with packages you list.
+The New Project wizard also provides options to initialize a [Git](https://git-scm.com/) repository and to set up an environment for your packages: an [renv](https://rstudio.github.io/renv/) environment for R or, if you choose the `jupyter` engine, a Python virtual environment (venv) seeded with packages you list.
 RStudio activates the environment whenever you open the project.
 These options help make your project reproducible from the start.
 
@@ -548,7 +548,7 @@ This is useful when you are editing the file, but it is not equivalent to render
 
 #### Publishing
 
-In RStudio when you have a Quarto document or project open, you'll see a **Publish** ![](https://docs.posit.co/connect/user/images/publishIcon_2x.png){width="32" fig-alt=""} button in the Editor.
+In RStudio when you have a Quarto document or project open, you'll see a **Publish** ![](https://docs.posit.co/connect/user/images/publishIcon_2x.png){width="32" fig-alt=""} button in the editor.
 You can use this button to publish to Posit Connect and Posit Connect Cloud.
 Behind the scenes, this button uses the rsconnect R package rather than `quarto publish`. If you use RStudio and are publishing to Posit Connect or Posit Connect Cloud, we recommend reading the [RStudio documentation on Publishing](https://docs.posit.co/ide/user/ide/guide/publish/publishing.html).
 
@@ -569,7 +569,7 @@ Render your entire project with the **Quarto: Render Project** command.
 
 If you have a document in your project open, you can use the usual Preview button, shortcut or **Quarto: Preview** command to preview the document. This is useful when you are editing the file, but it is not equivalent to rendering the project. In particular, it doesn't render all formats, and it doesn't render other files unless they are needed.
 
-## Wrapping up
+## Wrapping up {#sec-projects-wrapping-up}
 
 You've seen how a Quarto project allows you to organize, configure and render a folder of documents.
 Projects are particularly useful when you have a set of documents that share some metadata. 

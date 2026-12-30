@@ -12,13 +12,15 @@ In this chapter, you'll start with the minimal building blocks for a functional 
 
 Then, you'll dive into the three big components of a website:
 
-* **Content:** In @sec-website-structure you'll learn how pages in a website are built from Quarto documents in a project, how to cross-link pages, and how to control what does and doesn't end up on your site. Later, you'll also learn about two special kinds of pages: **About pages** in @sec-websites-about-pages and **Listings** in @sec-websites-listings.
+* **Content:** In @sec-website-structure you'll learn how pages in a website are built from Quarto documents in a project, how to cross-link pages, and how to control what does and doesn't end up on your site. You'll also learn about two special kinds of pages: **About pages** in @sec-websites-about-pages and **Listings** in @sec-websites-listings.
 
 * **Navigation:** In @sec-websites-navigation you'll learn about adding site navigation, so your viewers can easily locate content on your site. 
 
 * **Appearance:** In @sec-websites-theme you'll learn how to customize the appearance of your site by controlling colors, fonts and more.
 
 Finally, in @sec-website-publish you'll learn how to get your website out in the world, and in @sec-ci you'll learn about tools for automating the publishing process.
+
+Many of the examples in this chapter come from the website of the Drake Lab, the lab led by Soraya Drake, whose data science project you met in @sec-projects.
 
 
 ## Minimal website
@@ -86,6 +88,7 @@ quarto create project website
 ```
 
 Follow the prompts to create a new website project using Quarto's built-in template.
+This works the same way as creating any other kind of project (@sec-projects-create).
 
 ::: 
 
@@ -97,13 +100,14 @@ You make more edits, then you re-run preview.
 
 There are a couple of differences to be aware of:
 
--   Since your page may contain some elements that depend on other pages (e.g. navigation items), you may see other pages being rendered to generate your preview.
+-   Since your page may contain some elements that depend on other pages (e.g., navigation items), you may see other pages being rendered to generate your preview.
+    As you interact with the preview, for example by following a link from one page to another, Quarto renders any additional pages as needed.
 
 -   Some changes to `_quarto.yml` won't propagate to an already running `preview` session.
     For instance, when you add items to navigation, you may need to stop the current preview (@sec-quarto-cli), and restart another preview to see the changes you've made.
 
 It's also important to use `quarto preview` (either via the Render/Preview button in your IDE or on the command line) rather than opening a generated `.html` file directly in your browser.
-A file opened directly in your browser will use the `file://` protocol, rather than the `http://` protocol, and some features of Quarto websites may not work, e.g. search.
+A file opened directly in your browser will use the `file://` protocol, rather than the `http://` protocol, and some features of Quarto websites may not work, e.g., search.
 
 ::: todo
 [CVW] Add a back-reference to `@sec-html-preview` ("Preview, don't open" in `html.qmd`) at the end of the paragraph above. Do this once the `html` branch is merged; the ID doesn't exist on this branch yet.
@@ -114,7 +118,7 @@ A file opened directly in your browser will use the `file://` protocol, rather t
 In this section, you will learn how your project structure translates to your website structure.
 You'll start by understanding how the location of your files in your project translates to the location of your pages in your site.
 Then you'll learn how to link to other pages and use anchors to link to sections, figures, and other elements.
-Finally, you'll see a couple of options for excluding documents from your site or to redirect to them from different URL paths.
+Finally, you'll see a couple of options for excluding documents from your site or redirecting to them from different URL paths.
 
 ### File structure translates to URL structure
 
@@ -179,7 +183,7 @@ You'll learn how to add navigation links, another key kind of link, in @sec-webs
 | Link to a section on another page | `[Contact Me](/about.qmd#contact)` | A link to the anchor `#contact` on the `about.qmd` page in the project root |
 | External link | `[Quarto](http://quarto.org)` | A link to the website `http://quarto.org` |
 | Link with attributes | `[Quarto](http://quarto.org){.external target="_blank"}` | A link to the website `quarto.org` with the class `.external` that opens in a new window or tab. |
-| Cross-References (**only within pages**)  | `@fig-dist` | A link to the figure, along with a preview on hover. |
+| Cross-references (**only within pages**)  | `@fig-dist` | A link to the figure, along with a preview on hover. |
 
 : In-text link syntax {#tbl-link-syntax tbl-colwidths="[30, 30, 40]"}
 
@@ -206,37 +210,10 @@ It's particularly important to use absolute links in content that may be reused 
 
 #### Linking to sections or IDs {#sec-websites-anchors}
 
-You can link to a specific location within a page using the fragment identifier, a hash (`#`) followed by an identifier.
-In Quarto, all section headers are given identifiers automatically which makes it easy to link directly to a section.
+Within a page, you link to a section just as you would in a single HTML document (@sec-html-links): use a hash (`#`) followed by the section's identifier.
+Quarto gives every section heading an identifier automatically, and you can set your own in curly braces, for example `## Introduction {#intro}`.
 
-As an example, you could link to the "Data" section using the link `#data`:
-
-````{.markdown filename="index.qmd"}
-## Introduction
-
-See [Data](#data)
-
-## Data
-
-````
-
-Quarto will generate an identifier by converting to lower case and replacing spaces with dashes (`-`), then adding a numeral if the anchor would otherwise be non-unique.
-Rather than remember the rules, it can be easier to specify your own.
-Place your identifier prefaced by `#` in curly braces after the section title:
-
-````{.markdown filename="index.qmd"}
-## Introduction {#intro}
-
-See [Data](#data)
-
-## Data
-
-Back in the [introduction](#intro)
-
-````
-
-You can link to identifiers on other pages, too, 
-by adding them to the document path.
+On a website, you can also link to identifiers on other pages by adding them to the document path.
 For instance, to link to the Introduction section in `index.qmd` from `about.qmd`:
 
 ````{.markdown filename="about.qmd"}
@@ -244,7 +221,7 @@ Read more in our [Introduction](index.qmd#intro)
 ````
 
 There are a lot of elements beyond sections that get identifiers automatically in Quarto.
-You can find the identifier of an element by looking for an `id` in the element in the rendered HTML (usually using something like your web browser development tools).
+You can find the identifier of an element by looking for an `id` in the element in the rendered HTML (usually using something like your web browser's developer tools).
 Or, you can provide your own.
 For example, for any element created with a fenced div, add an identifier to the curly braces:
 
@@ -319,8 +296,9 @@ aliases:
 
 ### Excluding content from your website {#sec-websites-exclude}
 
-The easiest way to exclude a file from your website is to name it with an underscore, or place it in a folder that starts with an `_`.
-For instance, if you are keeping a to-do list in `todo.md` that you don't want rendered as part of your website, you could put them in a `_notes/` folder:
+As in any project, Quarto doesn't render files whose names start with an underscore, or files in folders whose names do (@nte-render-targets).
+On a website, this means they aren't copied into `_site/` either, so they aren't part of your site.
+For instance, if you are keeping a to-do list in `todo.md` that you don't want rendered as part of your website, you could put it in a `_notes/` folder:
 
 ```{.dir-str}
 my-website/  
@@ -329,7 +307,7 @@ my-website/
 └── index.qmd
 ```
 
-An alternative approach is to use the project option `render` which specifies the files that should be rendered.
+Alternatively, use the `render` project option, also mentioned in @nte-render-targets, to specify the files that should be rendered.
 The `render` option takes a sequence of files you *do* want to render:
 
 ``` {.yaml filename="_quarto.yml"}
@@ -364,6 +342,96 @@ project:
     - "*.xlsx"
 ```
 
+## About pages {#sec-websites-about-pages}
+
+About pages `\index{about page}`{=latex} are a special kind of page that combines your page content and document metadata into an attractive template---great for "About" pages and other landing pages.
+
+![An example of an about page using the `trestles` template. Document metadata is used to populate the left side of the page. Document content is used to populate the right side of the page.](images/website-about.png){#fig-about-page fig-alt="Screenshot of a page using an `about` template. The page is divided vertically. On the left: an image, with the `title` Drake Lab, and `subtitle` Data Science below it, and two links to GitHub and ResearchGate below the title. On the right some placeholder content."}
+
+@fig-about-page shows an example of an about page used for a landing page. 
+The content on the left (a title, subtitle, image and links) is specified in the document metadata.
+The content on the right comes from the content of the page source, e.g., the body of `index.qmd`.
+
+@lst-about-page shows the document metadata for the example in @fig-about-page.
+You add an `about` page template to a page by adding the `about` option and specifying a `template`.
+In this case the `trestles` template is used; other options include `jolla`, `solana`, `marquee`, and `broadside`.
+
+The `about` option can take `title`, `subtitle`, `image` and `image-alt` options, 
+but if they aren't specified it will use those specified at the document level.
+Additionally, `about` takes a `links` option, an array of navigation items (@sec-websites-navitems) styled using the template.
+
+::: {#lst-about-page}
+```{.yaml filename="index.qmd"}
+---
+title: Drake Lab
+subtitle: Data Science
+about: 
+  template: trestles
+  image: profile.jpg
+  image-alt: Magnified image of cells
+  image-shape: round
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com
+    - icon: file-text
+      text: ResearchGate
+      href: https://www.researchgate.net
+---
+```
+
+The document header for the about page shown in @fig-about-page.
+
+:::
+
+You can read more in [About Pages](https://quarto.org/docs/websites/website-about.html) in the Quarto documentation.
+
+## Listings {#sec-websites-listings}
+
+**Listings** `\index{listings}`{=latex} are a special kind of page that contains an automatically generated list of content.
+Listings are often used to create blogs, but can also be used more generally any time you want a list of similar pages or items, like talks, publications, projects or people.
+
+@fig-website-listing shows three examples of listing pages: a blog, a people listing, and a list of publications.
+The appearance of the items is controlled by the `type` of listing: `default`, `grid`, or `table`. 
+If you need more customization you can also build your own custom `template` (see [Custom Listings](https://quarto.org/docs/websites/website-listings-custom.html) in the Quarto documentation).
+
+::: {#fig-website-listing}
+
+![Blog listing using `type: default`](/images/website-listing-default.png){#fig-website-listing-blog fig-alt="A blog listing page with two blog posts displayed in a vertical sequence, with images on the right."}
+
+![People listing using `type: grid`](/images/website-listing-grid.png){#fig-website-listing-people fig-alt="A people listing page with a grid layout. The grid contains 3 cards, each representing a person. Each card includes a profile image, name, and a short descriptive title."}
+
+![Publication listing using `type: table`](/images/website-listing-table.png){#fig-website-listing-pubs fig-alt="A publication listing page with a table layout. The table contains columns for title, authors, date and journal. Each row represents a publication."}
+
+:::
+
+The items in a listing can be other Quarto documents in the project, or specified using YAML.
+For example, the blog listing in @fig-website-listing-blog is generated using other Quarto documents --- the documents that contain the blog posts themselves. 
+The listing is added to the `blog.qmd` page, by adding a `listing` option to the document header and specifying the contents as the folder `posts/`:
+
+```{.yaml filename="blog.qmd"}
+{{< include _examples/websites/listings/blog.qmd >}}
+```
+
+The listing will contain any Quarto documents found in `posts/`, or any subfolder. 
+The information to populate the listing items comes directly from the document metadata.
+
+```{.yaml .code-overflow-wrap filename="posts/first-post.qmd"}
+{{< include _examples/websites/listings/posts/first-post.qmd >}}
+```
+
+To use a YAML file to populate a listing, provide the path to the YAML file to `contents`:
+
+```{.yaml filename="publications.qmd"}
+{{< include _examples/websites/listings/publications.qmd >}}
+```
+
+Your YAML file should then contain an array of items:
+
+```{.yaml .code-overflow-wrap filename="publications.yml"}
+{{< include _examples/websites/listings/publications.yml >}}
+```
+
 ## Navigation {#sec-websites-navigation}
 
 The primary navigation in a Quarto website is provided by a top or side navigation bar.
@@ -376,7 +444,7 @@ then a link to `about.html`, where the text for the link comes from the metadata
 
 ![Top navigation](images/website-navbar.png){fig-alt="Screenshot of a webpage with a blue bar at the top of the page highlighted. The bar includes the title 'My website' and a link to 'About', in a horizontal layout."}
 
-![Side navigation](images/website-sidebar.png){fig-alt="Screenshot of a webpage with the left side bar highlighted. The bar includes the title 'My website' and a link to 'About', in a vertical layout."}
+![Side navigation](images/website-sidebar.png){fig-alt="Screenshot of a webpage with the left sidebar highlighted. The bar includes the title 'My website' and a link to 'About', in a vertical layout."}
 
 Rendered navigation with a single navigation item linking to the page `about.qmd`.
 
@@ -425,7 +493,7 @@ Configuration for navigation with a single navigation item linking to the page `
 ## Navigation collapses on small screens
 
 Both the top navigation bar and side navigation bar collapse into a dropdown menu on small screens.
-If you are previewing your website in a small window (e.g. the Viewer in RStudio or Positron), you might need to expand the window to see the navigation as displayed in @fig-primary-nav-render.
+If you are previewing your website in a small window (e.g., the Viewer in RStudio or Positron), you might need to expand the window to see the navigation as displayed in @fig-primary-nav-render.
 
 :::
 
@@ -441,7 +509,7 @@ Top navigation limits you to one level of nesting via dropdown menus.
 With side navigation you can nest deeply using sections to create a hierarchy of navigation items. 
 
 Top navigation is a good choice when you have a small set of links, each with succinct link text.
-When you expect users to take a linear path through your site consider side navigation. 
+When you expect users to take a linear path through your site, consider side navigation. 
 Side navigation also has the advantage of more easily handling longer link text, and a deeper hierarchy of content.
 
 More complicated sites might benefit from what is known as **hybrid navigation** (@sec-hybrid), a combination of top and sidebar navigation, where the links in the top navigation direct users to sections of the site which each have their own side navigation. 
@@ -451,7 +519,7 @@ The section ends with a quick survey of navigation elements you can add beyond p
 
 ### Navigation items {#sec-websites-navitems}
 
-Navigation items can simply be a path to another document in the website project (e.g. `about.qmd`), 
+Navigation items can simply be a path to another document in the website project (e.g., `about.qmd`), 
 or you can provide a navigation item object.
 
 A navigation object must at least contain the property `href`, which may be a path to a file in your website project (relative to your project root), or a URL to an external site.
@@ -477,7 +545,7 @@ The full set of navigation item properties is shown in @tbl-nav-item.
 | `aria-label` | [Accessible label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label) for the navigation item.           |
 | `rel`        | Value for [rel](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel) attribute. Multiple space-separated values are permitted.  |
 | `target`     | Value for [target](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target) attribute. E.g., `_blank` to open in a new tab.       |
-| `menu`       | List of navigation items to populate a drop-down menu.                                                                                       |
+| `menu`       | List of navigation items to populate a dropdown menu.                                                                                        |
 
 : Properties of navigation items. Source: the [Nav Items](https://quarto.org/docs/reference/projects/websites.html#nav-items) section of the Quarto documentation {#tbl-nav-item}
 
@@ -504,7 +572,7 @@ These options are described further in @tbl-navbar-content.
 |:--------|:------------|
 |`left`/`right`| Arrays of navigation items (@sec-websites-navitems) that are arranged in the bar on the left and right respectively.  |
 |`tools`| An array of navigation items displayed only using their `icon`s, positioned to the right of the `right` links. |
-|`title`| If `title` is unspecified under `navbar`, which it is in @lst-navbar-simple, it will inherit from the `title` field under `website`. You can specify `title` explicitly under `navbar` if you want different title text, or set `title: false` under `navbar` to omit it (e.g. you might if your logo contains the same text). |
+|`title`| If `title` is unspecified under `navbar`, which it is in @lst-navbar-simple, it will inherit from the `title` option under `website`. You can specify `title` explicitly under `navbar` if you want different title text, or set `title: false` under `navbar` to omit it (e.g., you might if your logo contains the same text). |
 |`logo`| An image (`.svg`, `.png`, `.jpg` etc.) to include on the left of the navigation bar. Set `logo-alt` to specify the alternative text for the logo. Set `logo-href` if you want the logo to link to somewhere other than `index.html`. |
 | `search`| By default a search box will be shown in the navigation bar. You can omit the search box by setting `search: false`. To control the search options, use the `search` option at the `website` level, see [Website Search](https://quarto.org/docs/websites/website-search.html) in the Quarto documentation for more details. |
 
@@ -578,11 +646,11 @@ These options are described further in @tbl-sidebar-content.
 |:-------|:------------|
 | `contents`       | Array of navigation items (@sec-websites-navitems). Create nested items using `section` (@sec-website-sidebar-section).  |
 | `tools`          | An array of navigation items displayed only using their icons, positioned at the top of the sidebar after the `logo` and/or `title`. | 
-| `title`          | If `title` is unspecified under `sidebar` it will inherit from the `title` field under `website`. You can specify `title` explicitly under `sidebar` if you want different title text, or set `title: false` under `sidebar` to omit it (e.g. you might if your logo contains the same text). Omitted from the sidebar if a `logo` is specified, as it is in @lst-sidebar-simple. |
+| `title`          | If `title` is unspecified under `sidebar` it will inherit from the `title` option under `website`. You can specify `title` explicitly under `sidebar` if you want different title text, or set `title: false` under `sidebar` to omit it (e.g., you might if your logo contains the same text). Omitted from the sidebar if a `logo` is specified, as it is in @lst-sidebar-simple. |
 |`logo`| An image (`.svg`, `.png`, `.jpg` etc.) to include at the top of the navigation bar. Set `logo-alt` to specify the alternative text for the logo. Set `logo-href` if you want the logo to link to somewhere other than `index.html`. |
 | `search`         | Include a search box (`true` or `false`). If there is already a search box on the top navigation bar it won't be displayed on the sidebar.  |
 
-: Contents options for `sidebar` {#tbl-sidebar-content}
+: Content options for `sidebar` {#tbl-sidebar-content}
 
 There are additional options to `sidebar` that control its *behavior* and *appearance*, described in @tbl-sidebar-options.
 There are also `background` and `foreground` options to control the colors in the navigation bar, 
@@ -773,7 +841,7 @@ website:
         href: teaching.qmd
 ```
 
-For each section to have its own sidebar, `sidebar` should be an array (i.e. elements prefaced with `-`), and the `title` of each item should match the `text` from an item in the `navbar`:
+For each section to have its own sidebar, `sidebar` should be an array (i.e., elements prefaced with `-`), and the `title` of each item should match the `text` from an item in the `navbar`:
 
 ```{.yaml filename="_quarto.yml"}
 website:
@@ -863,9 +931,9 @@ Website navigation elements
 
     -   in document header
 * - [Table of contents](https://quarto.org/docs/output-formats/html-basics.html#table-of-contents)\
-    A table of contents to navigate sections within a page, usually shown on right
+    A table of contents to navigate sections within a page, usually shown on right (see @sec-html-toc)
   - ![](images/website-toc-highlight.png){fig-alt="Screenshot of a webpage with a table of contents listing sections on the current page positioned on the right of the page highlighted."}
-  - `toc`,`toc-depth`, `toc-expand`, `toc-title`, `toc-location`:
+  - `toc`, `toc-depth`, `toc-expand`, `toc-title`, `toc-location`:
 
     -   `_quarto.yml` (under `format: html` or at the top level)
 
@@ -897,25 +965,19 @@ Website navigation elements
 
 ## Website theming {#sec-websites-theme}
 
-We use the term **theme** `\index{theme!website}`{=latex} to describe the visual appearance of your site --- things like colors, borders and typography.
-Because a website is a collection of HTML documents, you control your website theme the same way you control the theme of HTML documents.
-Since you usually want a consistent theme across all your pages, 
-you'll specify these HTML document theme options globally in `_quarto.yml`.
+A website is a collection of HTML documents, so you control the **theme** `\index{theme!website}`{=latex} of your site with the same tools you met for a single document in @sec-html-customizing-appearance: a built-in theme, **brand.yml**, and your own CSS.
+The difference is that you usually want a consistent theme across all your pages, so you set these options once for the whole site, in `_quarto.yml` and `_brand.yml`.
 
-The easiest option is to use a built-in theme. 
-If that doesn't give you enough customization, try **brand.yml**.
-And finally, if you need even more control, provide your own CSS or SCSS file.
+This section builds on those basics with what you'll need for a site: dark mode, color palettes, combining **brand.yml** with a built-in theme, SCSS, and the role of Bootstrap.
 
 ### Built-in themes
 
-In the HTML format the `theme` option controls theming for individual pages.
-To set a theme for your website, apply one of the built-in themes to every document by setting `theme` in `_quarto.yml`:
+You choose a built-in theme with `theme`, just as for a single document (@sec-html-themes).
+To apply it to every page of your website, set `theme` in `_quarto.yml`:
 
 ``` {.yaml filename="_quarto.yml"}
 {{< include _examples/websites/theme/_quarto-theme.yml >}}
 ```
-
-The built-in themes for Quarto come from [Bootswatch](https://bootswatch.com) --- which is the best place to see what they look like.
 
 #### Dark mode
 
@@ -946,7 +1008,7 @@ Another option to maintain visual consistency is to use a single theme, but appl
 
 ![`lux` used as the light theme](images/website-theme-light.png){fig-alt="Screenshot of webpage with a black navbar, white main body and dark text."}
 
-![`cyborg` used as the dark theme](images/website-theme-dark.png){fig-alt="Screenshot of website with a dark grey navbar, black body and white text."}
+![`cyborg` used as the dark theme](images/website-theme-dark.png){fig-alt="Screenshot of website with a dark gray navbar, black body and white text."}
 
 A website with built-in themes applied to `light` and `dark`
 
@@ -954,10 +1016,10 @@ A website with built-in themes applied to `light` and `dark`
 
 ### **brand.yml**
 
-If you want a custom set of colors and fonts, the easiest approach is through **brand.yml**.
-Add a `_brand.yml` file at the root of your website (i.e. alongside `_quarto.yml`), and it will apply to all pages.
+For a single document, you set colors and fonts with the `brand` document option (@sec-html-brand).
+For a website, put them in a `_brand.yml` file at the root of your website (i.e., alongside `_quarto.yml`) instead, and they apply to all pages.
 
-In particular, the most salient colors on a website are controlled by the `color` variables `background`, `foreground`, and `primary`:
+As in a single document, the most salient colors are `background`, `foreground`, and `primary`:
 
 ```{.yaml filename="_brand.yml"}
 {{< include _examples/websites/brand/_brand.yml >}}
@@ -992,14 +1054,12 @@ If you do alter `background`, and your pages include code blocks, you'll general
 
 ![The color of inline code set to light purple, and the background of inline code and code blocks set to a lighter version of the main background](images/website-brand-code.png){#fig-brand-code fig-alt="Screenshot of a website where the background of inline code and code blocks is light charcoal and color of inline code is light purple."}
 
-**brand.yml** is particularly nice for customizing fonts because all you need is the name of a Google Font.
+Fonts work the same way as for a single document.
 Here's an example setting the main font (`base`), the font used for headings of any level (`headings`), and the font used for code (`monospace`) (@fig-brand-fonts):
 
 ```{.yaml filename="_brand.yml"}
 {{< include _examples/websites/brand-fonts/_brand.yml >}}
 ```
-
-Swap `source: google` for `source: bunny` if you'd prefer [Bunny Fonts](https://fonts.bunny.net)---a GDPR-compliant alternative to Google Fonts.
 
 ![Specifying Google Fonts for headings, body text and code](images/website-theme-fonts.png){#fig-brand-fonts fig-alt="Screenshot of webpage with a chunky rounded font for headings, a thin narrow font for the main text, and a rounded monospace font for code."}
 
@@ -1035,7 +1095,7 @@ so list `dark` first and use `brand` for both:
 
 Colors in `palette` can't have `light` and `dark` values, 
 so define every color you need in `palette`, and then choose between them in the other color settings.
-If you need light and dark modes to differ in more than color (e.g. fonts), 
+If you need light and dark modes to differ in more than color (e.g., fonts), 
 you can instead write two separate brand files and specify them under `light` and `dark` in `brand`:
 
 ```{.yaml filename="_quarto.yml"}
@@ -1097,9 +1157,8 @@ In that case, you may need to make some color tweaks with CSS/SCSS.
 
 ### Adding CSS or SCSS
 
-CSS and SCSS are languages for specifying how HTML documents should look visually.
-CSS (Cascading Style Sheets) is the older and more verbose language.
-SCSS (a variant of Sass, Syntactically Awesome Style Sheets) is like CSS with superpowers adding things like variables, nested rules, and mixins.
+In @sec-html-css you met CSS, the language browsers use to style HTML, and SCSS, which extends CSS with features like variables.
+SCSS (a variant of Sass, Syntactically Awesome Style Sheets) also adds nested rules and mixins.
 
 The options for theming you've seen so far, using built-in themes and **brand.yml**, 
 are implemented with SCSS, which is ultimately translated to CSS for a web browser to display.
@@ -1113,8 +1172,7 @@ You won't learn the details of CSS or SCSS in this book, but we'll show you a co
 
 #### CSS
 
-You can use CSS to apply styling exceptions to specific elements in your HTML document.
-CSS rules consist of a selector that identifies which elements the rule applies to, and a series of declarations that describe the styling to apply to the element.
+You write CSS rules and add them with the `css` option just as for a single document (@sec-html-css), except that you set `css` in `_quarto.yml` so the rules apply to every page.
 
 As an example, this rule applies to first level headings (`h1`) and sets the font color (`color`) to purple (`#d0a8d8`):
 
@@ -1124,7 +1182,7 @@ h1 {
 }
 ```
 
-If you save this rule in a file called `styles.css`, you can apply it to your documents using the `css` option:
+If you save this rule in a file called `styles.css`, you can apply it to every page by setting `css` in `_quarto.yml`:
 
 ```{.yaml filename="_quarto.yml"}
 format:
@@ -1231,7 +1289,7 @@ $h2-font-size: 1.5em;
 All the available SCSS variables are listed in the Quarto documentation under [Sass Variables](https://quarto.org/docs/output-formats/html-themes.html#sass-variables).
 Many of the SCSS variables duplicate the functionality you get via **brand.yml**. 
 For websites, the variables that are most useful are those around navigation. 
-In particular, `navbar-bg`, `navbar-fg`, and `navbar-hl` control the color of the top navigation bar background, text (i.e. foreground), and text on hover, and `sidebar-bg`, `sidebar-fg`, and `sidebar-hl` do the same for the side navigation bar.
+In particular, `navbar-bg`, `navbar-fg`, and `navbar-hl` control the color of the top navigation bar background, text (i.e., foreground), and text on hover, and `sidebar-bg`, `sidebar-fg`, and `sidebar-hl` do the same for the side navigation bar.
 
 As an example, you might want to override the use of `primary` from **brand.yml** for the navigation bar (@fig-scss-defaults):
 
@@ -1434,96 +1492,6 @@ $border-style: dashed;
 
 You can find a list of the Bootstrap SCSS variables available by examining the [`bootstrap/dist/scss/_variables.scss` file in the Quarto source code](https://github.com/quarto-dev/quarto-cli/blob/main/src/resources/formats/html/bootstrap/dist/scss/_variables.scss). 
 
-## About pages {#sec-websites-about-pages}
-
-**About pages** `\index{about page}`{=latex} are a special kind of page that combines your page content and document metadata into an attractive template---great for "About" pages and other landing pages.
-
-![An example of an about page using the `trestles` template. Document metadata is used to populate the left side of the page. Document content is used to populate the right side of the page.](images/website-about.png){#fig-about-page fig-alt="Screenshot of a page using an `about` template. The page is divided vertically. On the left: an image, with the `title` Drake Lab, and `subtitle` Data Science below it, and two links to GitHub and ResearchGate below the title. On the right some placeholder content."}
-
-@fig-about-page shows an example of an about page used for a landing page. 
-The content on the left (a title, subtitle, image and links) is specified in the document metadata.
-The content on the right comes from the content of the page source, e.g. the body of `index.qmd`.
-
-@lst-about-page shows the document metadata for the example in @fig-about-page.
-You add an `about` page template to a page by adding the `about` option and specifying a `template`.
-In this case the `trestles` template is used; other options include `jolla`, `solana`, `marquee`, and `broadside`.
-
-The `about` option can take `title`, `subtitle`, `image` and `image-alt` options, 
-but if they aren't specified it will use those specified at the document level.
-Additionally, `about` takes a `links` option, an array of navigation items (@sec-websites-navitems) styled using the template.
-
-::: {#lst-about-page}
-```{.yaml filename="index.qmd"}
----
-title: Drake Lab
-subtitle: Data Science
-about: 
-  template: trestles
-  image: profile.jpg
-  image-alt: Magnified image of cells
-  image-shape: round
-  links:
-    - icon: github
-      text: GitHub
-      href: https://github.com
-    - icon: file-text
-      text: ResearchGate
-      href: https://www.researchgate.net
----
-```
-
-The document header for the about page shown in @fig-about-page.
-
-:::
-
-You can read more in [About Pages](https://quarto.org/docs/websites/website-about.html) in the Quarto documentation.
-
-## Listings {#sec-websites-listings}
-
-**Listings** `\index{listings}`{=latex} are a special kind of page that contains an automatically generated list of content.
-Listings are often used to create blogs, but can also be used more generally any time you want a list of similar pages or items, like talks, publications, projects or people.
-
-@fig-website-listing shows three examples of listing pages: a blog, a people listing, and a list of publications.
-The appearance of the items is controlled by the `type` of listing: `default`, `grid`, or `table`. 
-If you need more customization you can also build your own custom `template` (see [Custom Listings](https://quarto.org/docs/websites/website-listings-custom.html) in the Quarto documentation).
-
-::: {#fig-website-listing}
-
-![Blog listing using `type: default`](/images/website-listing-default.png){#fig-website-listing-blog fig-alt="A blog listing page with two blog posts displayed in a vertical sequence, with images on the right."}
-
-![People listing using `type: grid`](/images/website-listing-grid.png){#fig-website-listing-people fig-alt="A people listing page with a grid layout. The grid contains 3 cards, each representing a person. Each card includes a profile image, name, and a short descriptive title."}
-
-![Publication listing using `type: table`](/images/website-listing-table.png){#fig-website-listing-pubs fig-alt="A publication listing page with a table layout. The table contains columns for title, authors, date and journal. Each row represents a publication."}
-
-:::
-
-The items in a listing can be other Quarto documents in the project, or specified using YAML.
-For example, the blog listing in @fig-website-listing-blog is generated using other Quarto documents --- the documents that contain the blog posts themselves. 
-The listing is added to the `blog.qmd` page, by adding a `listing` option to the document header and specifying the contents as the folder `posts/`:
-
-```{.yaml filename="blog.qmd"}
-{{< include _examples/websites/listings/blog.qmd >}}
-```
-
-The listing will contain any Quarto documents found in `posts/`, or any subfolder. 
-The information to populate the listing items comes directly from the document metadata.
-
-```{.yaml .code-overflow-wrap filename="posts/first-post.qmd"}
-{{< include _examples/websites/listings/posts/first-post.qmd >}}
-```
-
-To use a YAML file to populate a listing, provide the path to the YAML file to `contents`:
-
-```{.yaml filename="publications.qmd"}
-{{< include _examples/websites/listings/publications.qmd >}}
-```
-
-Your YAML file should then contain an array of items:
-
-```{.yaml .code-overflow-wrap filename="publications.yml"}
-{{< include _examples/websites/listings/publications.yml >}}
-```
-
 ## Publishing a website {#sec-website-publish}
 
 To get your website out to your audience you'll need to publish it somewhere.
@@ -1583,7 +1551,7 @@ quarto publish
 ```
 
 This will prompt you to select a provider and to authenticate.
-Then Quarto runs `quarto render` one more time (you can disable this with `--no-render`), pushes the `_site/` directory to the provider, then opens the site in your browser (you can disable this with `--no-browser`). 
+Then Quarto runs `quarto render` one more time (@sec-render-a-project; you can disable this with `--no-render`), pushes the `_site/` directory to the provider, then opens the site in your browser (you can disable this with `--no-browser`). 
 This process is illustrated in @fig-website-publish.
 We've separated out the "render" and "publish" steps, but both steps happen when you call `quarto publish`.
 
@@ -1592,7 +1560,7 @@ If you publish again, you'll be asked if you want to publish an update to the de
 
 The `publish` command is primarily just moving `_site/` to the right place on your provider. 
 
-![The `quarto publish` process for a website. The website project is rendered locally, then the rendered site, `_site/` (or `docs/`), is uploaded to the website host.](images/website-publish.jpg){#fig-website-publish fig-alt="A diagram of the publishing process. An arrow labeled 'render' points from a folder called `website/` that contains two files (`index.qmd` and `_quarto.yml`) to a folder called `_site/` containing the file `index.html` and folder `site-libs`. Both folders are inside a box labelled 'Your computer'. An arrow labelled 'publish' points from the `_site` folder to the same folder in a box labelled 'Website host'"}
+![The `quarto publish` process for a website. The website project is rendered locally, then the rendered site, `_site/` (or `docs/`), is uploaded to the website host.](images/website-publish.jpg){#fig-website-publish fig-alt="A diagram of the publishing process. An arrow labeled 'render' points from a folder called `website/` that contains two files (`index.qmd` and `_quarto.yml`) to a folder called `_site/` containing the file `index.html` and the folder `site_libs/`. Both folders are inside a box labeled 'Your computer'. An arrow labeled 'publish' points from the `_site` folder to the same folder in a box labeled 'Website host'"}
 
 ### Publish `_site/` {#sec-website-publish-site}
 
@@ -1614,7 +1582,7 @@ The `quarto publish` command supports several publishing providers.
 The three we think are most useful if you are choosing for yourself are Posit Connect Cloud, GitHub Pages, and Netlify.
 A brief summary comparing their features is shown in @tbl-providers.
 
-| Provider             | Private Source | Private Site                 | Custom Domain |
+| Provider             | Private source | Private site                 | Custom domain |
 |----------------------|----------------|------------------------------|---------------|
 | Posit Connect Cloud  | ✔️             | Paid plans                   | Paid plans    |
 | GitHub               | Paid plans     | GitHub Enterprise Cloud only | ✔️            |
@@ -1663,8 +1631,8 @@ Netlify's free plans limit how many sites you can have and how much bandwidth is
 However, these limits will likely not be reached for low-traffic personal sites.
 
 Rather than using `quarto publish` you can get Netlify to deploy from a Git provider.
-In this workflow, you commit your rendered document or site to your repository in a folder (e.g. `docs/` or `_site/`) and connect Netlify to your Git provider, setting the folder as the *Publish* directory.
-You can read more about this on the Quarto documentation website at [Publish from a Git Provider](https://quarto.org/docs/publishing/netlify.html#publish-from-git-provider).
+In this workflow, you commit your rendered document or site to your repository in a folder (e.g., `docs/` or `_site/`) and connect Netlify to your Git provider, setting the folder as the *Publish* directory.
+You can read more about this in the [Publish from Git Provider](https://quarto.org/docs/publishing/netlify.html#publish-from-git-provider) section of the Quarto documentation.
 
 Netlify excels in continuous integration, and you can set it up to preview deployments based on branches or pull requests.
 These features require a more complicated publishing setup you'll learn about in @sec-ci.
@@ -1678,7 +1646,7 @@ You can read more about the details of publishing in [Publishing Basics](https:/
 
 ## Continuous integration {#sec-ci}
 
-The methods discussed in @sec-website-publish involve you manually invoking publishing, e.g. by running `quarto publish`. 
+The methods discussed in @sec-website-publish involve you manually invoking publishing, e.g., by running `quarto publish`. 
 **Continuous integration** `\index{continuous integration}`{=latex} is a term for an automatic publishing process where publishing is triggered by some other event.
 That event might be an action like pushing to a GitHub repository, or be based on a schedule.
 
@@ -1692,10 +1660,10 @@ When you automate publishing, you'll need to consider where you want code execut
 
 Your options are:
 
-*   Local code execution and rendering: you manage your computational environment (R, Python, Julia etc.) and Quarto installation locally, and manually run `quarto render`.
+*   Local code execution and rendering: you manage your computational environment (R, Python, Julia, etc.) and Quarto installation locally, and manually run `quarto render`.
     Your CI service handles publishing to the web, usually by monitoring changes to a Git repo.
 
-*   Local code execution with remote rendering: you manage your computational environment (R, Python, Julia etc.) locally, and use `_freeze/` to store the results of the computational engine. You set up your CI service to install Quarto and run `quarto render` and publish. 
+*   Local code execution with remote rendering: you manage your computational environment (R, Python, Julia, etc.) locally, and use `_freeze/` to store the results of the computational engine. You set up your CI service to install Quarto and run `quarto render` and publish. 
 
 *   Remote code execution and remote rendering: your CI service needs to install and set up your computational environment, install Quarto, run `quarto render`, and publish.
 
@@ -1744,7 +1712,7 @@ Continuous integration options
   - When triggered,\
     renders based on `_freeze`,\
     and publishes.\
-    E.g. `quarto publish`
+    E.g., `quarto publish`
   - -   Quarto CLI
 * - Remote/Remote
   - Nothing required.
@@ -1756,7 +1724,7 @@ Continuous integration options
   - When triggered,\
     renders\
     and publishes.\
-    E.g. `quarto publish`
+    E.g., `quarto publish`
   - -   Quarto CLI
 
     -   R/Python/Julia and required packages
@@ -1780,7 +1748,7 @@ Two examples of this approach are:
 
 -  Netlify deploy from a Git provider (as described in @sec-publishing-netlify). Any supported Git provider is the host for your source code, and Netlify is the CI provider and publishing venue.
 
-Alternatively, you could set up your own automation (e.g. via GitHub Actions, @sec-github-actions) that deploys your content on any push to your repo. 
+Alternatively, you could set up your own automation (e.g., via GitHub Actions, @sec-github-actions) that deploys your content on any push to your repo. 
 
 ### Local code execution and remote render {#sec-ci-local-remote}
 
@@ -1804,8 +1772,8 @@ The Quarto command could be as simple as `quarto publish {venue}`, which allows 
 Remote code execution combined with remote rendering provides the most protection for keeping your work reproducible---your CI will fail as soon as it isn't.
 However, it comes with the most setup, maintenance, and cost (time and potentially money) since all the work is happening on a remote server.
 
-You now only check your source documents (e.g. `.qmd` files) into version control. 
-Your CI service needs to install your computational environment, so you likely will also create and check in a record of the packages required (e.g. using `renv` for R, or `requirements.txt`, `pipenv`, or `uv` for Python).
+You now only check your source documents (e.g., `.qmd` files) into version control. 
+Your CI service needs to install your computational environment, so you likely will also create and check in a record of the packages required (e.g., using `renv` for R, or `requirements.txt`, `pipenv`, or `uv` for Python; see the computational environments note in @sec-projects-wrapping-up).
 When your CI runs, it will install your computational environment, install Quarto, and then run a full render and publish.  
 
 The two most popular choices for CI provider in this case are GitHub Actions and Posit Connect Cloud. 
