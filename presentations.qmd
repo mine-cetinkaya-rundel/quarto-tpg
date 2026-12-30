@@ -9,7 +9,7 @@ In addition to long-form documents, you can also use Quarto to create presentati
 Quarto supports three main presentation formats.
 @tbl-pres-formats summarizes these formats and their use cases.
 
-| Format | Output | Use Case |
+| Format | Output | Use case |
 |--------|--------|----------|
 | `revealjs` | HTML | Most capable, recommended default |
 | `pptx` | PowerPoint | Office environments |
@@ -49,6 +49,10 @@ The rendered output of `punctuality.qmd`
 Where the preview opens depends on your tool: in Positron and RStudio it appears in the Viewer pane, while from the command line it opens in your web browser.
 In RStudio, you can change where the preview appears using the settings (gear) menu on the editor toolbar: choose *Preview in Viewer Pane*, *Preview in Window* to open it in your browser, or *(No Preview)*.
 Since a `revealjs` presentation is just an HTML file, you can always open it in a full browser window too, which is often easier for reviewing slides at their intended size.
+:::
+
+::: todo
+[MCR] Check the RStudio preview menu items: *Preview in Viewer Pane*, *Preview in Window*, and *(No Preview)*, in the gear menu on the editor toolbar.
 :::
 
 Once the preview is open, use the arrow keys (or Space) to move between slides, and press `F` to go full screen or `S` to open speaker view.
@@ -124,14 +128,19 @@ The title slide is auto-generated from YAML metadata:
 
 ![Title slide for a presentation](images/presentations-whats-different-title-slide-slide-1.png){#fig-title-slide .border fig-alt="A title slide with the title Route Punctuality, the subtitle Highlights of the report, the author Dr. Sarah Okonkwo with the affiliation Fernhollow University below the name, and the date January 1, 2026."}
 
-If you prefer to skip automatic title slide generation, you can omit `title` and `author` fields.
+Quarto creates the title slide only when you set `title`, so to skip it, omit the `title` option.
 
 You can customize the title slide further, for example by changing its alignment or replacing it with your own template.
-See the [title slide documentation](https://quarto.org/docs/presentations/revealjs/advanced.html#title-slide) for details.
+See the [Title Slide](https://quarto.org/docs/presentations/revealjs/advanced.html#title-slide) section of the Quarto documentation for details.
 
 ### Presentation size
 
 `revealjs` slides default to 1050 × 700 pixels, an aspect ratio close to most laptop screens. 
+
+::: todo
+[MCR] Check "an aspect ratio close to most laptop screens": 1050 × 700 is 3:2, while most laptops are 16:10 or 16:9.
+:::
+
 `revealjs` scales content automatically to fit the viewer's display without changing the layout, but you can adjust the base dimensions, the margin around content, and the scaling limits:
 
 ``` {.yaml filename="presentation.qmd"}
@@ -239,7 +248,7 @@ The Coastal Express and Harbour–Airport have the largest gaps between peak and
 :::
 ```
 
-The same syntax can be used to create more than two columns, e.g., three columns with `width="33%"` each, or a mix of fixed and flexible widths, e.g., `width="200px"` for a fixed width column and `width="auto"` for a flexible column that fills remaining space.
+The same syntax can be used to create more than two columns, e.g., three columns with `width="33%"` each.
 
 ### Tabsets
 
@@ -253,6 +262,10 @@ You can create tabbed content panels:
 
 ::: callout-note
 When printing to PDF, only the first tab will be visible.
+:::
+
+::: todo
+[MCR] Check that only the first tab is visible when printing a `revealjs` presentation to PDF.
 :::
 
 ### Content overflow
@@ -460,7 +473,7 @@ Footers (see [Footer and logo]), asides, and footnotes all sit near the bottom o
 {{< include _examples/presentations/fitting-content/footer-aside-footnote.qmd >}}
 ````
 
-![A slide with a footnote, an aside, and a footer](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller grey type, followed by the numbered footnote 'On-time means arriving within five minutes of the scheduled time.' Below both, the footer 'Fernhollow University' is centered in small type at the very bottom edge."}
+![A slide with a footnote, an aside, and a footer](images/presentations-fitting-content-footer-aside-footnote-slide-1.png){#fig-footer-aside-footnote .border fig-alt="A slide titled Route punctuality with two sentences of text. The first sentence ends with a superscript 1. Near the bottom of the slide, the aside text 'Based on Q4 timetable records.' appears in smaller gray type, followed by the numbered footnote 'On-time means arriving within five minutes of the scheduled time.' Below both, the footer 'Fernhollow University' is centered in small type at the very bottom edge."}
 
 The aside and footnote appear in the slide's content area, with the aside first, while the footer sits below them at the bottom edge of the slide.
 
@@ -515,7 +528,7 @@ on_time_rate = arrivals.groupby("route")["on_time"].mean()
 
 @fig-code-highlighting shows how the highlighted lines stand out while the other lines are dimmed.
 
-![A code block with lines 3 and 4 highlighted](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-code-highlighting .border fig-alt="A slide titled On-time rates with a four-line Python code block that reads arrival records with pandas. Lines 3 and 4, which flag on-time arrivals and compute the on-time rate per route, are shown in full color, while lines 1 and 2 are greyed out."}
+![A code block with lines 3 and 4 highlighted](images/presentations-showing-code-code-highlighting-slide-1.png){#fig-code-highlighting .border fig-alt="A slide titled On-time rates with a four-line Python code block that reads arrival records with pandas. Lines 3 and 4, which flag on-time arrivals and compute the on-time rate per route, are shown in full color, while lines 1 and 2 are grayed out."}
 
 #### Height
 
@@ -531,7 +544,7 @@ format:
 
 ### Code annotation
 
-Quarto's code annotation feature helps you explain code step-by-step. 
+Quarto's code annotation feature helps you explain code step by step. 
 Add numbered markers in code comments, then provide explanations in a list below:
 
 ````markdown
@@ -632,7 +645,7 @@ plt.show()
 
 Presentations can incorporate interactive content using Observable JS or Shiny. 
 This allows you to embed reactive inputs and outputs directly in slides, turning a presentation into a live application. 
-See the [Observable](https://quarto.org/docs/interactive/ojs/) and [Shiny](https://quarto.org/docs/interactive/shiny/) documentation for details.
+See the [Observable JS](https://quarto.org/docs/interactive/ojs/) and [Shiny](https://quarto.org/docs/interactive/shiny/) pages of the Quarto documentation for details.
 
 An alternative approach is to add an interactive document hosted on Posit Connect or another platform as an iframe (see [iframes]).
 The app runs on its own server, so your presentation stays a static HTML file:
@@ -822,7 +835,7 @@ format:
 ```
 
 Beyond the built-in themes, you can customize any theme using SCSS variables or create entirely new themes. 
-See the [`revealjs` themes documentation](https://quarto.org/docs/presentations/revealjs/themes.html) for details.
+See [Reveal Themes](https://quarto.org/docs/presentations/revealjs/themes.html) in the Quarto documentation for details.
 
 ### Brand
 
@@ -859,10 +872,10 @@ Slides styled with `_brand.yml`
 
 :::
 
-Swap `source: google` for `source: bunny` if you'd prefer [Bunny Fonts](https://fonts.bunny.net), which is a GDPR compliant alternative to Google Fonts.
+Swap `source: google` for `source: bunny` if you'd prefer [Bunny Fonts](https://fonts.bunny.net), which is a GDPR-compliant alternative to Google Fonts.
 
 If your presentation is part of a Quarto project (e.g., alongside a website), you can place `_brand.yml` at the root of the project and it will be applied to every document in the project, including presentations in subdirectories.
-You can read about all the options available in the [Quarto documentation Guide to using brand.yml](https://quarto.org/docs/authoring/brand.html).
+You can read about all the options available in [Multiformat branding with _brand.yml](https://quarto.org/docs/authoring/brand.html) in the Quarto documentation.
 
 ### Footer and logo
 
@@ -880,7 +893,7 @@ format:
 ---
 ```
 
-Remove footer from specific slides:
+Remove the footer from specific slides:
 
 ``` markdown
 ## Full screen slide {footer="false"}
@@ -905,7 +918,7 @@ Rather than just `true`, you can also specify a format string; `punctuality.qmd`
 
 | Value | Display |
 |-------|---------|
-| `true` | Slide number only |
+| `true` | Current slide / total slides (the same as `c/t`) |
 | `c/t` | Current slide / total slides |
 | `c` | Current slide only |
 | `h/v` | Horizontal / vertical slide number |
@@ -1032,7 +1045,7 @@ Common SCSS variables include:
 | `$code-block-bg` | Code block background |
 | `$code-color` | Inline code color |
 
-See the [`revealjs` themes documentation](https://quarto.org/docs/presentations/revealjs/themes.html) for the full list of available variables.
+See [Reveal Themes](https://quarto.org/docs/presentations/revealjs/themes.html) in the Quarto documentation for the full list of available variables.
 
 ## Giving the talk
 
@@ -1141,7 +1154,7 @@ Using both will cause rendering to fail with an error.
   Enable it with `slide-tone: true`.
 
 - Auto-slide advances slides on a timer without any user input. 
-  Set `auto-slide` to a value in milliseconds (e.g. `auto-slide: 5000` for 5 seconds). 
+  Set `auto-slide` to a value in milliseconds (e.g., `auto-slide: 5000` for 5 seconds). 
   Add `loop: true` to repeat the presentation continuously. 
   A play/pause control appears automatically; press `A` to toggle it.
 
@@ -1149,7 +1162,7 @@ Using both will cause rendering to fail with an error.
   Click again to zoom back out.
 
 - The Multiplex plugin allows your audience to follow along on their own devices as you advance through slides. 
-  See the [Presenting Slides documentation](https://quarto.org/docs/presentations/revealjs/presenting.html) for setup instructions.
+  See [Presenting Slides](https://quarto.org/docs/presentations/revealjs/presenting.html) in the Quarto documentation for setup instructions.
 
 ## Sharing
 
@@ -1181,6 +1194,10 @@ Note that this can slow rendering, so it's best to enable it only when you're re
 5. Save.
 
 Press `E` to toggle out of print mode when done.
+
+::: todo
+[MCR] Check that PDF export works in Firefox. The reveal.js [PDF Export](https://revealjs.com/pdf-export/) documentation says the feature "has only been confirmed to work in Google Chrome and Chromium."
+:::
 
 You can customize PDF export behavior with these YAML options:
 
@@ -1214,13 +1231,13 @@ Use `quarto publish` to deploy your presentation to hosting services including G
 quarto publish gh-pages presentation.qmd
 ```
 
-See the [Publishing HTML documentation](https://quarto.org/docs/output-formats/html-publishing.html) for full details on available targets and configuration.
+See [Publishing HTML](https://quarto.org/docs/output-formats/html-publishing.html) in the Quarto documentation for full details on available targets and configuration.
 
 ::: callout-tip
 ## Positron tip
 
 In Positron, you can also use the Posit Publisher extension to publish directly from Positron. 
-See the [Posit Publisher documentation](https://docs.posit.co/connect/user/publishing-positron-vscode/) for details.
+See [Publishing from VS Code or Positron](https://docs.posit.co/connect/user/publishing-positron-vscode/) in the Posit Connect documentation for details.
 :::
 
 ## Accessibility

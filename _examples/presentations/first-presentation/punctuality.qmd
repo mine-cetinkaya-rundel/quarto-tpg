@@ -1,7 +1,6 @@
 ---
 title: Route Punctuality
 author: Dr. Sarah Okonkwo
-affiliation: Fernhollow University
 date: 2026-01-01
 format:
   revealjs:
