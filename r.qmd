@@ -408,7 +408,7 @@ For a complete list of `knitr` cell options, see [Code Cells: Knitr](https://qua
 
 With the `knitr` engine, the package that created a result decides how it appears in your document.
 Each visible value a code cell produces goes to `knitr::knit_print()`, and packages can provide a method for their own objects that writes output suited to the format you're rendering to.^[knitr also has a `render` cell option that replaces `knit_print()` for a single cell. You'll rarely need it.]
-That's why the same code can produce different results in different formats: a **gt** table becomes an HTML table in HTML output, a LaTeX table in `format: pdf` output, and a Word table in `docx` output, while an htmlwidget stops the render with an error outside HTML (@sec-interactive-non-html).
+That's why the same code can produce different results in different formats: a **gt** table becomes an HTML table in HTML output, a LaTeX table in `format: pdf` output, and a Word table in `docx` output.
 
 ### Data frame printing
 
@@ -458,9 +458,28 @@ Each child document is knitted like a small Quarto document, so its code cell go
 With the `knitr` engine, a *graphics device* decides how plots are saved; with the `jupyter` engine, the closest equivalent is the figure format Quarto sets when the kernel starts (@sec-figure-formats-python).
 When R generates a plot, knitr uses the graphics device to save it to a file, which is then included in the output.
 The default device is `png` for HTML formats, `pdf` for LaTeX, and `svg` for Typst.
-You may want to change it to improve text rendering, achieve scalable output, or ensure PDF compatibility.
 
-You can set the graphics device with the `dev` option, either at the document level or for individual cells:
+::: callout-tip
+
+## Automatic device by output format
+
+Because each output format has its own default graphics device, you get PNG figures in HTML, PDF figures in PDF output, and SVG figures in Typst output without setting anything.
+That way, you rarely need to set the device differently for each format.
+
+:::
+
+If you only need to change the file format of your figures, for example to get scalable SVG figures in HTML, use the `fig-format` option.
+It isn't specific to `knitr` and works across all Quarto engines:
+
+```yaml
+---
+format:
+  html:
+    fig-format: svg
+---
+```
+
+For more control, for example to improve text rendering or to handle non-Latin characters in PDF output, you can choose the graphics device itself with the `dev` option, either at the document level or for individual cells:
 
 ```yaml
 ---
@@ -486,27 +505,6 @@ Common choices include the following:
 - The `pdf` device generates figures in standard PDF format. It is the default vector device for LaTeX/PDF output.
 - The `cairo_pdf` device generates figures in PDF format with Unicode text. It is especially useful for handling non-Latin characters and special symbols.
 
-::: callout-tip
-
-## Automatic device by output format
-
-Because each output format has its own default graphics device, you get PNG figures in HTML, PDF figures in PDF output, and SVG figures in Typst output without setting anything.
-That way, you rarely need to set `dev` differently for each format.
-
-:::
-
-While not `knitr`-specific, the `fig-format` option is also worth knowing about alongside `dev`.
-It works across all Quarto engines:
-
-```yaml
----
-format:
-  html:
-    fig-format: svg
----
-```
-
-Use this when you only need to change the output file format without customizing the specific graphics device.
 When both `dev` and `fig-format` are set, `dev` takes precedence.
 
 ## Conditional execution {#sec-conditional-execution-r}
