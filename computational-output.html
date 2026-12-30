@@ -106,9 +106,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5ae3839b23c36a36dc55662ef87ddd9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c4bc255d4fc7ef5043c99018b173bbcd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c5ae3839b23c36a36dc55662ef87ddd9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-28b18ac034d13ef34343ee02da8e7d3d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9abaa7f3cb398a85c336619a9fa07752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-28b18ac034d13ef34343ee02da8e7d3d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -608,7 +608,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
   <ul>
   <li><a href="#sec-figtab-basic" id="toc-sec-figtab-basic" class="nav-link active" data-scroll-target="#sec-figtab-basic"><span class="header-section-number">11.1</span> Basics</a>
   <ul class="collapse">
-  <li><a href="#fenced-div-syntax" id="toc-fenced-div-syntax" class="nav-link" data-scroll-target="#fenced-div-syntax"><span class="header-section-number">11.1.1</span> Fenced div syntax</a></li>
+  <li><a href="#sec-fenced-div-computational" id="toc-sec-fenced-div-computational" class="nav-link" data-scroll-target="#sec-fenced-div-computational"><span class="header-section-number">11.1.1</span> Fenced div syntax</a></li>
   </ul></li>
   <li><a href="#sec-computational-figures" id="toc-sec-computational-figures" class="nav-link" data-scroll-target="#sec-computational-figures"><span class="header-section-number">11.2</span> Figures</a>
   <ul class="collapse">
@@ -638,6 +638,7 @@ div.callout-todo.callout-style-default .callout-icon::before, div.callout-todo.c
   <li><a href="#sec-computational-intermediate-md" id="toc-sec-computational-intermediate-md" class="nav-link" data-scroll-target="#sec-computational-intermediate-md"><span class="header-section-number">11.6.3</span> Examine intermediate markdown</a></li>
   <li><a href="#check-rendering-with-a-non-computational-output" id="toc-check-rendering-with-a-non-computational-output" class="nav-link" data-scroll-target="#check-rendering-with-a-non-computational-output"><span class="header-section-number">11.6.4</span> Check rendering with a non-computational output</a></li>
   </ul></li>
+  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up"><span class="header-section-number">11.7</span> Wrapping up</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/edit/main/computational-output.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/mine-cetinkaya-rundel/quarto-tpg/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -690,7 +691,7 @@ _examples/figures-tables/_code-snippets/setup.R
 <li><a href="#sec-raw-markdown-output" class="quarto-xref"><span>Section 11.5</span></a> covers generating markdown, such as headings, sections, and formatted text, from code.</li>
 <li><a href="#sec-computational-troubleshooting" class="quarto-xref"><span>Section 11.6</span></a> covers what to do when output from code doesn’t come out as you expect.</li>
 </ul>
-<p>Much of the control of computational output comes from code cell options. To help you navigate this, and other chapters, we list the most common code cell options in <a href="#tbl-figtab-ref" class="quarto-xref">Table&nbsp;<span>11.1</span></a>. With one exception, we only list options common to both the <code>knitr</code> and <code>jupyter</code> engines. Use the <a href="https://quarto.org/docs/reference/cells/" class="quarto-docs"><span class="docs-lead">Quarto</span> Code Cell Reference</a> for the full list of available options.</p>
+<p>Much of the control of computational output comes from code cell options. To help you navigate this chapter and others, we list the most common code cell options in <a href="#tbl-figtab-ref" class="quarto-xref">Table&nbsp;<span>11.1</span></a>. With two exceptions, marked <strong>knitr engine only</strong>, we only list options common to both the <code>knitr</code> and <code>jupyter</code> engines. Use the <a href="https://quarto.org/docs/reference/cells/" class="quarto-docs"><span class="docs-lead">Quarto</span> Code Cell Reference</a> for the full list of available options.</p>
 <div id="tbl-figtab-ref" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,5,40,30]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-figtab-ref-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -961,7 +962,7 @@ Figure&nbsp;11.3: A rendered document with a figure produced by a code cell.
 <p>The most common options are:</p>
 <ul>
 <li><p><code>label</code>: The ID for the resulting figure or table. You must omit the <code>#</code>. If the label starts with <code>fig-</code> or <code>tbl-</code>, the figure or table will be numbered, and can be cross-referenced.</p></li>
-<li><p><code>fig-cap</code>/<code>tbl-cap</code>: The caption for the resulting figure or table. Use standard YAML syntax for long strings (<a href="mastering-options.html#sec-yaml-long-strings" class="quarto-xref"><span>Section 17.3.1.2</span></a>) if you need to break across lines, but ensure each line starts with <code>#|</code>.</p></li>
+<li><p><code>fig-cap</code>/<code>tbl-cap</code>: The caption for the resulting figure or table. Use standard YAML syntax for long strings (<a href="mastering-options.html#sec-yaml-long-strings" class="quarto-xref"><span>Section 17.3.1.2</span></a>) if you need to break across lines, but ensure each line starts with <code>#|</code>. With the <code>jupyter</code> engine, don’t break a <code>tbl-cap</code> across lines: a <code>tbl-cap</code> that spans more than one <code>#|</code> line breaks the table (a multi-line <code>fig-cap</code> works). Keep the table caption on one line, or use the fenced div syntax (<a href="#sec-fenced-div-computational" class="quarto-xref"><span>Section 11.1.1</span></a>).</p></li>
 <li><p><code>fig-alt</code>: Alternative text for the resulting figure. There is no <code>tbl</code> equivalent, because tables are text-based and generally accessible to screen readers.</p></li>
 </ul>
 <div class="callout callout-style-simple callout-todo callout-titled">
@@ -974,7 +975,7 @@ Figure&nbsp;11.3: A rendered document with a figure produced by a code cell.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>[CVW] Multi-line <code>fig-cap</code>/<code>tbl-cap</code> with YAML long strings is currently not true for the <code>jupyter</code> engine. Check on state of <a href="https://github.com/quarto-dev/quarto-cli/issues/11290" class="uri">https://github.com/quarto-dev/quarto-cli/issues/11290</a>.</p>
+<p>[CVW] Remove the <code>jupyter</code> caveat about multi-line <code>tbl-cap</code> once <a href="https://github.com/quarto-dev/quarto-cli/issues/11290" class="uri">https://github.com/quarto-dev/quarto-cli/issues/11290</a> is fixed. In Quarto 1.11.9, a multi-line <code>tbl-cap</code> (with <code>&gt;</code> or <code>&gt;-</code>) breaks the table with the <code>jupyter</code> engine, while a multi-line <code>fig-cap</code> works, and both work with <code>knitr</code>.</p>
 </div>
 </div>
 <p>For example, <a href="#fig-figures" class="quarto-xref">Figure&nbsp;<span>11.4</span></a> uses the same code as <a href="#fig-figure-quick" class="quarto-xref">Figure&nbsp;<span>11.2</span></a> but adds an identifier, caption, and alternative text with code cell options.</p>
@@ -1030,7 +1031,7 @@ Figure&nbsp;11.5: Example output when <a href="#fig-figures" class="quarto-xref"
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-tables" class="quarto-xref">Figure&nbsp;<span>11.6</span></a> demonstrates the same concept for tables. To caption a table use the <code>tbl-cap</code> option, and start the label with <code>tbl-</code> to make it cross-referenceable.</p>
+<p><a href="#fig-tables" class="quarto-xref">Figure&nbsp;<span>11.6</span></a> demonstrates the same concept for tables. To caption a table, use the <code>tbl-cap</code> option, and start the label with <code>tbl-</code> to make it cross-referenceable.</p>
 <div id="fig-tables" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1079,8 +1080,8 @@ Figure&nbsp;11.7: Example output when <a href="#fig-tables" class="quarto-xref">
 </figcaption>
 </figure>
 </div>
-<section id="fenced-div-syntax" class="level3" data-number="11.1.1">
-<h3 data-number="11.1.1" class="anchored" data-anchor-id="fenced-div-syntax"><span class="header-section-number">11.1.1</span> Fenced div syntax</h3>
+<section id="sec-fenced-div-computational" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="sec-fenced-div-computational"><span class="header-section-number">11.1.1</span> Fenced div syntax</h3>
 <p>For cross-referenceable figures and tables, fenced divs provide an alternative method for labeling and captioning. Instead of using the code cell options <code>label</code> and <code>fig-cap</code>/<code>tbl-cap</code>, you set the identifier on a fenced div, and the caption as the last paragraph inside the fenced div. The content above the caption becomes the content of the figure or table, and could be a code cell.</p>
 <p>As a concrete example, <a href="#fig-fenced-div-code-figure" class="quarto-xref">Figure&nbsp;<span>11.8</span></a> gives the same labeled and captioned figure as the code cell in <a href="#fig-figures" class="quarto-xref">Figure&nbsp;<span>11.4</span></a>. <a href="#fig-fenced-div-code-table" class="quarto-xref">Figure&nbsp;<span>11.9</span></a> does the same for the table in <a href="#fig-tables" class="quarto-xref">Figure&nbsp;<span>11.6</span></a>.</p>
 <div id="fig-fenced-div-code-figure" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1176,7 +1177,7 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 </section>
 <section id="sec-computational-figures" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="sec-computational-figures"><span class="header-section-number">11.2</span> Figures</h2>
-<p>In this section you’ll learn about figure-specific options: figure size, format and resolution, and multiple figures. For figure alignment, see <a href="figures-tables.html#sec-figure-alignment" class="quarto-xref"><span>Section 10.5.3</span></a>. Some of these controls are document options (set in your document header and applied to all figures), some are code cell options (applied to individual code cells), and others need to be configured directly in your plotting code.</p>
+<p>In this section, you’ll learn about figure-specific options: figure size, format and resolution, and multiple figures. For figure alignment, see <a href="figures-tables.html#sec-figure-alignment" class="quarto-xref"><span>Section 10.5.3</span></a>. Some of these controls are document options (set in your document header and applied to all figures), some are code cell options (applied to individual code cells), and others need to be configured directly in your plotting code.</p>
 <section id="default-figure-size" class="level3" data-number="11.2.1">
 <h3 data-number="11.2.1" class="anchored" data-anchor-id="default-figure-size"><span class="header-section-number">11.2.1</span> Default figure size</h3>
 <p>The document options <code>fig-width</code> and <code>fig-height</code> control the default size of figures produced by all the code cells in a document.</p>
@@ -1185,7 +1186,7 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <li><code>knitr</code>: the values are passed along to the graphics device, and thus apply regardless of the package you use to create the plots.</li>
 <li><code>jupyter</code>: the values are used to set the default figure size for matplotlib. Many popular plotting packages, including seaborn, depend on matplotlib, and will respect these defaults. Some packages, like plotnine, don’t use matplotlib defaults but do respect the environment variables Quarto sets: <code>QUARTO_FIG_WIDTH</code> and <code>QUARTO_FIG_HEIGHT</code>.</li>
 </ul>
-<p>The default values are format specific. For example, the default figure size for <code>format: html</code> is 7 × 5 inches, and for <code>format: typst</code> it is 5.5 × 3.5 inches.</p>
+<p>The default values are format-specific. For example, the default figure size for <code>format: html</code> is 7 × 5 inches, and for <code>format: typst</code> it is 5.5 × 3.5 inches.</p>
 <p>You can override these defaults using <code>fig-width</code> and <code>fig-height</code> document options. For example, the following sets the default figure size to 4 × 6 inches for <code>html</code> output:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -1214,21 +1215,36 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> island, <span class="at">fill =</span> species)) <span class="sc">+</span></span>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"stack"</span>) <span class="sc">+</span></span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> penguin_colors) <span class="sc">+</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Count"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Island"</span>, <span class="at">y =</span> <span class="st">"Count"</span>)</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To set the shape of a figure rather than its exact height, use <code>fig-asp</code>, the ratio of height to width. For example, <code>fig-asp: 0.618</code> with <code>fig-width: 6</code> gives a figure about 3.7 inches tall. If you set both <code>fig-asp</code> and <code>fig-height</code>, <code>fig-asp</code> wins.</p>
-<div class="callout callout-style-simple callout-todo callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p><a href="#fig-figure-size-compare" class="quarto-xref">Figure&nbsp;<span>11.10</span></a> shows the plot at the default size and at 4 × 6 inches. Changing <code>fig-width</code> and <code>fig-height</code> changes the size and shape of the figure, but not the size of its text, which is set in points. So in a smaller figure, the text takes up more of the plot. If a figure is wider than its container, it scales down to fit, and its text shrinks with it.</p>
+<div id="fig-figure-size-compare" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-figure-size-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures-tables-size-default.png" class="border img-fluid figure-img" alt="A stacked bar chart of penguin counts by island, colored by species, in a wide landscape shape."></p>
+<figcaption>Default, 7 × 5 inches</figcaption>
+</figure>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures-tables-size-custom.png" class="border img-fluid figure-img" alt="The same stacked bar chart in a narrow portrait shape, taking up about half the width of the default version, with text and legend the same size as in the default version."></p>
+<figcaption><code>fig-width: 4</code>, <code>fig-height: 6</code></figcaption>
+</figure>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>[MCR] Add a screenshot comparing the same plot at the default size and with custom <code>fig-width</code>/<code>fig-height</code> (e.g., the 4 × 6 example above) or <code>fig-asp</code>, in <code>html</code> output. Make the point that because the figure scales to the body width, a smaller <code>fig-width</code> makes text and points look larger, and <code>fig-height</code> changes the shape.</p>
 </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-figure-size-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.10: The same plot in <code>html</code> output at the default size for <code>format: html</code> and with custom <code>fig-width</code> and <code>fig-height</code>, shown at the same scale.
+</figcaption>
+</figure>
 </div>
 </section>
 <section id="jupyter" class="level4" data-number="11.2.2.2">
@@ -1243,7 +1259,7 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>penguins, x<span class="op">=</span><span class="st">"bill_length_mm"</span>, y<span class="op">=</span><span class="st">"bill_depth_mm"</span>, hue<span class="op">=</span><span class="st">"species"</span>)</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With no further adjustment, the size of the figure will reflect the default <code>fig-height</code> and <code>fig-width</code> document options.</p>
-<p>To change the size of the figure you change the matplotlib default plot size using <code>rcParams</code>:</p>
+<p>To change the size of the figure, change the matplotlib default plot size using <code>rcParams</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib <span class="im">as</span> mpl</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1299,23 +1315,38 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Like <code>fig-format</code>, you can set <code>fig-dpi</code> for all formats, or for all documents in a project with <code>_quarto.yml</code>.</p>
-<div class="callout callout-style-simple callout-todo callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p><a href="#fig-figure-dpi-compare" class="quarto-xref">Figure&nbsp;<span>11.11</span></a> shows the difference resolution makes.</p>
+<div id="fig-figure-dpi-compare" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-figure-dpi-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures-tables-dpi-low.png" class="border img-fluid figure-img" alt="An enlarged corner of a scatterplot of penguin bill depth versus bill length. The points, axis labels, and tick labels are blurry."></p>
+<figcaption><code>fig-dpi: 48</code></figcaption>
+</figure>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures-tables-dpi-high.png" class="border img-fluid figure-img" alt="The same enlarged corner of the scatterplot, with sharp points, axis labels, and tick labels."></p>
+<figcaption><code>fig-dpi: 300</code></figcaption>
+</figure>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>[MCR] Add a screenshot of a zoomed-in crop of the same figure at a low <code>fig-dpi</code> and at 300, or as PNG next to SVG, to show the difference in sharpness.</p>
 </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-figure-dpi-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.11: A zoomed-in part of the same figure saved at two resolutions and displayed at the same size. The low-resolution version is blurry.
+</figcaption>
+</figure>
 </div>
 </section>
 <section id="sec-multiple-figures" class="level3" data-number="11.2.4">
 <h3 data-number="11.2.4" class="anchored" data-anchor-id="sec-multiple-figures"><span class="header-section-number">11.2.4</span> Multiple figures</h3>
-<p>If your code cell produces multiple figures, you can combine them into a single panel by providing individual sub-captions for each figure using the <code>fig-subcap</code> code cell option. For example, <a href="#fig-multiple-figures" class="quarto-xref">Figure&nbsp;<span>11.10</span></a> produces two figures in a single code cell, and thus provides an array of two values to both <code>fig-subcap</code> and <code>fig-alt</code>. To arrange the figures in the panel, see <a href="figures-tables.html#sec-multiple-outputs" class="quarto-xref"><span>Section 10.4.1</span></a>.</p>
+<p>If your code cell produces multiple figures, you can combine them into a single panel by providing individual sub-captions for each figure using the <code>fig-subcap</code> code cell option. For example, <a href="#fig-multiple-figures" class="quarto-xref">Figure&nbsp;<span>11.12</span></a> produces two figures in a single code cell, and thus provides an array of two values to both <code>fig-subcap</code> and <code>fig-alt</code>. To arrange the figures in the panel, see <a href="figures-tables.html#sec-multiple-outputs" class="quarto-xref"><span>Section 10.4.1</span></a>.</p>
 <div id="fig-multiple-figures" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-multiple-figures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1378,7 +1409,7 @@ Figure&nbsp;11.9: The equivalent fenced div syntax for <a href="#fig-tables" cla
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-multiple-figures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.10: An example of a code cell that produces two figures. Individual figure captions are provided as an array to <code>fig-subcap</code>, and alternative text descriptions are provided as an array to <code>fig-alt</code>.
+Figure&nbsp;11.12: An example of a code cell that produces two figures. Individual figure captions are provided as an array to <code>fig-subcap</code>, and alternative text descriptions are provided as an array to <code>fig-alt</code>.
 </figcaption>
 </figure>
 </div>
@@ -1388,18 +1419,18 @@ Figure&nbsp;11.10: An example of a code cell that produces two figures. Individu
 <img src="images/figures-tables-multiple-figures.png" class="img-fluid figure-img" alt="Two scatterplots one above the other. Each plot has a caption prefaced by '(a)' and '(b)' respectively. The overall caption is 'Figure 1: Physical dimensions of penguins'.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-multiple-figures-rendered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.11: Result of rendering the code cell with multiple figures in <a href="#fig-multiple-figures" class="quarto-xref">Figure&nbsp;<span>11.10</span></a>.
+Figure&nbsp;11.13: Result of rendering the code cell with multiple figures in <a href="#fig-multiple-figures" class="quarto-xref">Figure&nbsp;<span>11.12</span></a>.
 </figcaption>
 </figure>
 </div>
 <p>When rendered, the figures are placed together in a single “Figure” where the overall caption is provided by <code>fig-cap</code> and prefaced by “Figure 1:”. Each individual figure in the panel has its own sub-caption prefaced by “(a)” and “(b)”. You can cross-reference the entire panel with the <code>label</code>, e.g., <code>@fig-scatter</code>, or individual figures by appending an index, e.g., <code>@fig-scatter-1</code> and <code>@fig-scatter-2</code>.</p>
-<p>Often the use of <code>fig-subcap</code> is combined with layout options to arrange the figures in a specific way. For example, the <code>layout-ncol</code> code cell option will arrange the figures in a specified number of columns. Adding the code cell option <code>layout-ncol: 2</code> to <a href="#fig-multiple-figures" class="quarto-xref">Figure&nbsp;<span>11.10</span></a> would result in the figures laid out side by side rather than one above the other.</p>
+<p>Often the use of <code>fig-subcap</code> is combined with layout options to arrange the figures in a specific way. For example, the <code>layout-ncol</code> code cell option will arrange the figures in a specified number of columns. Adding the code cell option <code>layout-ncol: 2</code> to <a href="#fig-multiple-figures" class="quarto-xref">Figure&nbsp;<span>11.12</span></a> would result in the figures laid out side by side rather than one above the other.</p>
 <p>Using <code>fig-subcap</code> is a quick way to make a multi-panel figure. But if you want to mix figures and tables, control where each item appears on the page, or caption and cross-reference items your own way, we recommend one code cell per output, using fenced div syntax to label, caption, and arrange them. You can learn more about this approach in <a href="figures-tables.html#sec-figtab-layout" class="quarto-xref"><span>Section 10.4</span></a>.</p>
 </section>
 </section>
 <section id="sec-computational-tables" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="sec-computational-tables"><span class="header-section-number">11.3</span> Tables</h2>
-<p>In this section you’ll learn about table-specific options, in particular choosing a <strong>table format</strong>. For column alignment and widths, see <a href="figures-tables.html#sec-table-column-alignment" class="quarto-xref"><span>Section 10.5.4</span></a> and <a href="figures-tables.html#sec-table-column-widths" class="quarto-xref"><span>Section 10.5.5</span></a>.</p>
+<p>In this section, you’ll learn about table-specific options, in particular choosing a <strong>table format</strong>. For column alignment and widths, see <a href="figures-tables.html#sec-table-column-alignment" class="quarto-xref"><span>Section 10.5.4</span></a> and <a href="figures-tables.html#sec-table-column-widths" class="quarto-xref"><span>Section 10.5.5</span></a>.</p>
 <section id="table-format" class="level3" data-number="11.3.1">
 <h3 data-number="11.3.1" class="anchored" data-anchor-id="table-format"><span class="header-section-number">11.3.1</span> Table format</h3>
 <p>When you produce a computational table, the engine writes the table in a plain-text format. The most common formats are markdown pipe tables and HTML tables. Both markdown pipe tables and HTML tables are supported across all of Quarto’s output formats. The choice between them often comes down to how much control you want over the appearance of the table.</p>
@@ -1410,18 +1441,33 @@ Figure&nbsp;11.11: Result of rendering the code cell with multiple figures in <a
 </ul>
 <p>Your package and function choices, along with your target format, determine which format is produced. Often the format is explicit in your code, e.g., by a call to <code>Markdown()</code> in Python. If it isn’t, and you aren’t sure which format you have produced, check the intermediate markdown that Quarto produces after executing your code cells (<a href="#sec-computational-intermediate-md" class="quarto-xref"><span>Section 11.6.3</span></a>).</p>
 <p>How Quarto handles each kind of table depends on the output format; see <a href="html.html#sec-html-table-formats" class="quarto-xref"><span>Section 12.12.2</span></a> for <code>html</code> and <a href="pdf.html#sec-typst-table-formats" class="quarto-xref"><span>Section 13.8.2</span></a> for <code>typst</code>.</p>
-<div class="callout callout-style-simple callout-todo callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p><a href="#fig-table-format-compare" class="quarto-xref">Figure&nbsp;<span>11.14</span></a> shows the same table in both formats in <code>html</code> output.</p>
+<div id="fig-table-format-compare" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-table-format-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures-tables-table-format-markdown.png" class="border img-fluid figure-img" alt="A table of penguin counts by species (Adelie 151, Chinstrap 68, Gentoo 123) that spans the full width, with bold headers and striped rows in the document's style."></p>
+<figcaption>Markdown table, from <code>knitr::kable()</code></figcaption>
+</figure>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures-tables-basic-cell-options-table.png" class="border img-fluid figure-img" alt="The same penguin counts as a compact, centered table in gt's own style, with the caption 'Table 1: Number of penguins sampled from each species in the Palmer Archipelago'."></p>
+<figcaption>HTML table, from <code>gt()</code></figcaption>
+</figure>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>[MCR] Add a side-by-side screenshot of the same table rendered as a markdown table from code (<code>kable()</code>/<code>tabulate()</code>) and as an HTML table from gt/great_tables, in <code>html</code> output. The gt one could reuse <code>images/figures-tables-basic-cell-options-table.png</code>.</p>
 </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-table-format-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.14: The same table produced as a markdown table and as an HTML table. Quarto styles the markdown table to match the document; gt applies its own styling to the HTML table.
+</figcaption>
+</figure>
 </div>
 <section id="markdown" class="level4" data-number="11.3.1.1">
 <h4 data-number="11.3.1.1" class="anchored" data-anchor-id="markdown"><span class="header-section-number">11.3.1.1</span> Markdown</h4>
@@ -1477,7 +1523,7 @@ Figure&nbsp;11.11: Result of rendering the code cell with multiple figures in <a
 <section id="html" class="level4" data-number="11.3.1.2">
 <h4 data-number="11.3.1.2" class="anchored" data-anchor-id="html"><span class="header-section-number">11.3.1.2</span> HTML</h4>
 <p>The tables in <a href="#fig-tables" class="quarto-xref">Figure&nbsp;<span>11.6</span></a> were produced using the gt package in R and the great_tables package in Python. Both packages produce HTML tables by default (for other formats, see <a href="#sec-tables-other-formats" class="quarto-xref"><span>Section 11.3.1.3</span></a>).</p>
-<p>For example, <a href="#fig-intermediate-markdown-table" class="quarto-xref">Figure&nbsp;<span>11.12</span></a> shows a simplified excerpt from the intermediate markdown for the computational table produced in <a href="#fig-tables" class="quarto-xref">Figure&nbsp;<span>11.6</span></a> when <code>format: html</code>.</p>
+<p>For example, <a href="#fig-intermediate-markdown-table" class="quarto-xref">Figure&nbsp;<span>11.15</span></a> shows a simplified excerpt from the intermediate markdown for the computational table produced in <a href="#fig-tables" class="quarto-xref">Figure&nbsp;<span>11.6</span></a> when <code>format: html</code>.</p>
 <div id="fig-intermediate-markdown-table" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-intermediate-markdown-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1526,7 +1572,7 @@ Figure&nbsp;11.11: Result of rendering the code cell with multiple figures in <a
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-intermediate-markdown-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.12: Intermediate markdown from the code cells in <a href="#fig-tables" class="quarto-xref">Figure&nbsp;<span>11.6</span></a>. The <code>...</code> indicate parts omitted for brevity.
+Figure&nbsp;11.15: Intermediate markdown from the code cells in <a href="#fig-tables" class="quarto-xref">Figure&nbsp;<span>11.6</span></a>. The <code>...</code> indicate parts omitted for brevity.
 </figcaption>
 </figure>
 </div>
@@ -1541,7 +1587,7 @@ Figure&nbsp;11.12: Intermediate markdown from the code cells in <a href="#fig-ta
 <section id="sec-multiple-tables" class="level3" data-number="11.3.2">
 <h3 data-number="11.3.2" class="anchored" data-anchor-id="sec-multiple-tables"><span class="header-section-number">11.3.2</span> Multiple tables</h3>
 <p>If your code cell produces more than one table, you can give the tables sub-captions by providing an array to <code>tbl-subcap</code>.</p>
-<p>For example, <a href="#fig-multiple-tables" class="quarto-xref">Figure&nbsp;<span>11.13</span></a> shows a code cell that produces two tables, with sub-captions provided via <code>tbl-subcap</code>. The rendered output is shown in <a href="#fig-multiple-tables-rendered" class="quarto-xref">Figure&nbsp;<span>11.14</span></a>. To arrange the tables in the panel, see <a href="figures-tables.html#sec-multiple-outputs" class="quarto-xref"><span>Section 10.4.1</span></a>.</p>
+<p>For example, <a href="#fig-multiple-tables" class="quarto-xref">Figure&nbsp;<span>11.16</span></a> shows a code cell that produces two tables, with sub-captions provided via <code>tbl-subcap</code>. The rendered output is shown in <a href="#fig-multiple-tables-rendered" class="quarto-xref">Figure&nbsp;<span>11.17</span></a>. To arrange the tables in the panel, see <a href="figures-tables.html#sec-multiple-outputs" class="quarto-xref"><span>Section 10.4.1</span></a>.</p>
 <div id="fig-multiple-tables" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-multiple-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1602,7 +1648,7 @@ Figure&nbsp;11.12: Intermediate markdown from the code cells in <a href="#fig-ta
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-multiple-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.13: An example of a code cell that produces two tables. Individual table captions are provided as an array to <code>tbl-subcap</code>.
+Figure&nbsp;11.16: An example of a code cell that produces two tables. Individual table captions are provided as an array to <code>tbl-subcap</code>.
 </figcaption>
 </figure>
 </div>
@@ -1612,12 +1658,12 @@ Figure&nbsp;11.13: An example of a code cell that produces two tables. Individua
 <img src="images/figures-tables-multiple-tables.png" class="img-fluid figure-img" alt="Two tables, one above the other. Each table has a caption prefaced by '(a)' and '(b)' respectively. The overall caption is 'Table 1: Number of penguins sampled from each species in the Palmer Archipelago'.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-multiple-tables-rendered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.14: Result of rendering the code cell with multiple tables in <a href="#fig-multiple-tables" class="quarto-xref">Figure&nbsp;<span>11.13</span></a>.
+Figure&nbsp;11.17: Result of rendering the code cell with multiple tables in <a href="#fig-multiple-tables" class="quarto-xref">Figure&nbsp;<span>11.16</span></a>.
 </figcaption>
 </figure>
 </div>
 <p>When rendered, the tables are placed together in a single “Table” where the overall caption is provided by <code>tbl-cap</code> and prefaced by “Table 1:”. Each individual table in the panel has its own sub-caption prefaced by “(a)” and “(b)”. You can cross-reference the entire panel with the <code>label</code>, e.g., <code>@tbl-species-count</code>, or individual tables by appending an index, e.g., <code>@tbl-species-count-1</code> and <code>@tbl-species-count-2</code>.</p>
-<p>Often the use of <code>tbl-subcap</code> is combined with layout options to arrange the tables in a specific way. For example, the <code>layout-ncol</code> code cell option will arrange the tables in a specified number of columns. Adding the code cell option <code>layout-ncol: 2</code> to <a href="#fig-multiple-tables" class="quarto-xref">Figure&nbsp;<span>11.13</span></a> would result in the tables laid out side by side rather than one above the other.</p>
+<p>Often the use of <code>tbl-subcap</code> is combined with layout options to arrange the tables in a specific way. For example, the <code>layout-ncol</code> code cell option will arrange the tables in a specified number of columns. Adding the code cell option <code>layout-ncol: 2</code> to <a href="#fig-multiple-tables" class="quarto-xref">Figure&nbsp;<span>11.16</span></a> would result in the tables laid out side by side rather than one above the other.</p>
 <p>Using <code>tbl-subcap</code> is a quick way to make a multi-panel table. But if you want to mix figures and tables, control where each item goes on the page, or caption and cross-reference items in your own way, we recommend one code cell for each output, with the fenced div syntax to label, caption, and arrange them (<a href="figures-tables.html#sec-figtab-layout" class="quarto-xref"><span>Section 10.4</span></a>).</p>
 </section>
 </section>
@@ -1795,18 +1841,16 @@ Figure&nbsp;11.14: Result of rendering the code cell with multiple tables in <a 
 <span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>Mean body mass: 5076 grams.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Markdown needs a blank line between blocks, such as a heading and the paragraph after it. R’s <code>cat()</code> doesn’t add any newlines itself, so end each piece with <code>\n\n</code> to make a blank line. Python’s <code>print()</code> ends each line with one newline, and the extra <code>\n</code> adds the second one that makes a blank line.</p>
-<div class="callout callout-style-simple callout-todo callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p><a href="#fig-raw-markdown-sections" class="quarto-xref">Figure&nbsp;<span>11.18</span></a> shows how these sections look in <code>html</code> output.</p>
+<div id="fig-raw-markdown-sections" class="p-3 quarto-float quarto-figure quarto-figure-center anchored" alt="Three headings, Adelie penguins, Chinstrap penguins, and Gentoo penguins, each followed by a sentence giving the mean body mass: 3701, 3733, and 5076 grams.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-raw-markdown-sections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/figures-tables-raw-markdown-sections.png" class="border p-3 img-fluid figure-img" alt="Three headings, Adelie penguins, Chinstrap penguins, and Gentoo penguins, each followed by a sentence giving the mean body mass: 3701, 3733, and 5076 grams.">
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Todo</span>TO-DO
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>[MCR] Add a screenshot for at least one example in this section to show the rendered result</p>
-</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-raw-markdown-sections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.18: The sections generated by the loop above, in <code>html</code> output.
+</figcaption>
+</figure>
 </div>
 <p>To include figures or tables in the generated sections, output each plot or table inside the loop:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
@@ -1914,7 +1958,7 @@ Table&nbsp;11.2: Inline code results are plain text unless you mark them as mark
 </div>
 </figure>
 </div>
-<p>Often you don’t need <code>I()</code> or <code>Markdown()</code>: you can put the markdown around the inline code instead, for example wrapping it in <code>**</code> to make it bold. Inline code also works inside math and link URLs without them. They’re for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:</p>
+<p>Often you don’t need <code>I()</code> or <code>Markdown()</code>: you can put the markdown around the inline code instead, for example wrapping it in <code>**</code> to make it bold. Inline code also works inside math and link URLs without them. <code>I()</code> and <code>Markdown()</code> are for when the markdown itself depends on the data, for example listing every species but putting only the heaviest in bold:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-15-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-15-1" role="tab" aria-controls="tabset-15-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-15-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-15-2" role="tab" aria-controls="tabset-15-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content" data-group="language">
@@ -2068,7 +2112,7 @@ Table&nbsp;11.3: Common problems with computational output
 <p>Tracking down problems here is tricky because they could be coming from the packages you are using, the engine, or the interaction between the two. Here are some strategies to help you isolate the source of the problem.</p>
 <section id="explore-package-options" class="level4" data-number="11.6.3.1">
 <h4 data-number="11.6.3.1" class="anchored" data-anchor-id="explore-package-options"><span class="header-section-number">11.6.3.1</span> Explore package options</h4>
-<p>Some packages are Quarto-aware (or <code>knitr</code>- or <code>jupyter</code>-aware), and will adjust their output based on the context of your document. Other packages aren’t Quarto-aware but provide options that force a format or omit extraneous markup. Check the documentation for your chosen package to see if/how it supports Quarto, and what options are available. In R, look for how the package’s objects print in knitr, through <code>knit_print()</code> (<a href="r.html#sec-df-print-r" class="quarto-xref"><span>Section 7.4</span></a>); in Python, look for which versions of a result the package offers (<a href="python.html#sec-df-print-python" class="quarto-xref"><span>Section 8.4</span></a>).</p>
+<p>Some packages are Quarto-aware (or <code>knitr</code>- or <code>jupyter</code>-aware), and will adjust their output based on the context of your document. Other packages aren’t Quarto-aware but provide options that force a format or omit extraneous markup. Check the documentation for your chosen package to see whether and how it supports Quarto, and what options are available. In R, look for how the package’s objects print in knitr, through <code>knit_print()</code> (<a href="r.html#sec-df-print-r" class="quarto-xref"><span>Section 7.4</span></a>); in Python, look for which versions of a result the package offers (<a href="python.html#sec-df-print-python" class="quarto-xref"><span>Section 8.4</span></a>).</p>
 </section>
 <section id="separate-code-from-markdown" class="level4" data-number="11.6.3.2">
 <h4 data-number="11.6.3.2" class="anchored" data-anchor-id="separate-code-from-markdown"><span class="header-section-number">11.6.3.2</span> Separate code from markdown</h4>
@@ -2078,9 +2122,9 @@ Table&nbsp;11.3: Common problems with computational output
 </section>
 <section id="do-the-translation-yourself" class="level4" data-number="11.6.3.3">
 <h4 data-number="11.6.3.3" class="anchored" data-anchor-id="do-the-translation-yourself"><span class="header-section-number">11.6.3.3</span> Do the translation yourself</h4>
-<p>If you can’t figure out why you aren’t getting the right markdown, you can consider doing the translation yourself. Instead of your code cell producing a figure or table, have it produce the markdown to include the figure or table.</p>
+<p>If you can’t figure out why you aren’t getting the right markdown, consider doing the translation yourself. Instead of your code cell producing a figure or table, have it produce the markdown to include the figure or table.</p>
 <p>You’ll need to set the code cell option <code>output: asis</code> to tell Quarto not to further process the output of your code cell (<a href="#sec-raw-markdown-cell" class="quarto-xref"><span>Section 11.5.1</span></a>). Then write code to output text that is the markdown to include your figure or table. For figures, you need to save the image file in your code, and you are responsible for its format, size, and path.</p>
-<p>For example, if your code saves an image to a path defined in <code>image_path</code>, <a href="#fig-translate-yourself" class="quarto-xref">Figure&nbsp;<span>11.15</span></a> shows how to produce the markdown to include it.</p>
+<p>For example, if your code saves an image to a path defined in <code>image_path</code>, <a href="#fig-translate-yourself" class="quarto-xref">Figure&nbsp;<span>11.19</span></a> shows how to produce the markdown to include it.</p>
 <div id="fig-translate-yourself" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-translate-yourself-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2107,7 +2151,7 @@ Table&nbsp;11.3: Common problems with computational output
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-translate-yourself-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.15: Code cells that produce markdown to include a figure saved in the path defined in <code>image_path</code>.
+Figure&nbsp;11.19: Code cells that produce markdown to include a figure saved in the path defined in <code>image_path</code>.
 </figcaption>
 </figure>
 </div>
@@ -2117,19 +2161,12 @@ Figure&nbsp;11.15: Code cells that produce markdown to include a figure saved in
 <h3 data-number="11.6.4" class="anchored" data-anchor-id="check-rendering-with-a-non-computational-output"><span class="header-section-number">11.6.4</span> Check rendering with a non-computational output</h3>
 <p>If you see no problems with your intermediate markdown, you should be able to reproduce your problem with a non-computational example. Replace your executable code cells with markdown equivalents. For example, save your figure as an image file, and include it with standard markdown image syntax.</p>
 <p>You can use your intermediate markdown as a guide, but simplify as much as you can while still reproducing your problem. You have now eliminated the computational environment as a source of the problem, so it’s possibly a Quarto problem. It’s time to ask for help (<a href="troubleshooting.html#sec-ask-for-help" class="quarto-xref"><span>Section 18.7.4</span></a>).</p>
-<div class="callout callout-style-simple callout-todo callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Todo</span>TO-DO
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>[CVW] Write a Wrap up section once the chapter is reworked into a broader “Computational Outputs” chapter.</p>
-</div>
-</div>
+</section>
+</section>
+<section id="wrapping-up" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="wrapping-up"><span class="header-section-number">11.7</span> Wrapping up</h2>
+<p>In this chapter, you learned how to control the output of executable code cells. Code cell options such as <code>label</code>, <code>fig-cap</code>, <code>tbl-cap</code>, and <code>fig-alt</code> turn a plot or table into a captioned, cross-referenceable figure or table, and the fenced div syntax gives you the same result with more room for long or dynamic captions. For figures, you control the size, format, and resolution, partly with options and partly in your plotting code, depending on the engine. For tables, the package you use decides whether you get a markdown or an HTML table, and how it appears in each output format. Interactive output works in HTML formats, and you need a fallback for the others. With <code>output: asis</code>, <code>I()</code>, or <code>Markdown()</code>, your code can write the markdown of your document itself.</p>
+<p>When output doesn’t look the way you expect, work through the steps in <a href="#sec-computational-troubleshooting" class="quarto-xref"><span>Section 11.6</span></a>: run the code interactively, examine the intermediate markdown, and reproduce the problem without code.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -2137,7 +2174,6 @@ Figure&nbsp;11.15: Code cells that produce markdown to include a figure saved in
 Xie, Yihui, Christophe Dervieux, and Emily Riederer. 2020. <em>R Markdown Cookbook</em>. Chapman &amp; Hall/CRC. <a href="https://pkg.yihui.org/rmarkdown-cookbook/">https://pkg.yihui.org/rmarkdown-cookbook/</a>.
 </div>
 </div>
-</section>
 </section>
 
 </main> <!-- /main -->

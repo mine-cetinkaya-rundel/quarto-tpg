@@ -106,9 +106,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5ae3839b23c36a36dc55662ef87ddd9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c4bc255d4fc7ef5043c99018b173bbcd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c5ae3839b23c36a36dc55662ef87ddd9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-28b18ac034d13ef34343ee02da8e7d3d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9abaa7f3cb398a85c336619a9fa07752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-28b18ac034d13ef34343ee02da8e7d3d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -699,13 +699,26 @@ window.Quarto = {
 </header>
 
 
-<p>When we say “authoring” we mean the process of adding content to a Quarto document—literally, the things you write in a <code>.qmd</code> file. More specifically, this chapter focuses on what you put in the parts of your document that are interpreted as markdown—that is, everything that isn’t the document header, or an executable code cell.</p>
-<p>Our goal is to give you a good overview of breadth of Quarto’s authoring features, while delaying many of the details to later chapters of the book. We also focus on syntax that is broadly supported across multiple output formats and cover specific format features where relevant in <a href="html.html" class="quarto-xref"><span>Chapter 12</span></a>, <a href="pdf.html" class="quarto-xref"><span>Chapter 13</span></a> and <a href="presentations.html" class="quarto-xref"><span>Chapter 14</span></a>.</p>
+<p>When we say “authoring,” we mean the process of adding content to a Quarto document—literally, the things you write in a <code>.qmd</code> file. More specifically, this chapter focuses on what you put in the parts of your document that are interpreted as markdown—that is, everything that isn’t the document header or an executable code cell.</p>
+<p>Our goal is to give you a good overview of the breadth of Quarto’s authoring features, while delaying many of the details to later chapters of the book. We also focus on syntax that is broadly supported across multiple output formats and cover specific format features where relevant in <a href="html.html" class="quarto-xref"><span>Chapter 12</span></a>, <a href="pdf.html" class="quarto-xref"><span>Chapter 13</span></a> and <a href="presentations.html" class="quarto-xref"><span>Chapter 14</span></a>.</p>
 <p>We suggest reading through the chapter in its entirety on your first reading, and then referring back to specific sections as needed when authoring your own documents.</p>
 <section id="markdown-text" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="markdown-text"><span class="header-section-number">9.1</span> Markdown text</h2>
 <p>Everything that isn’t the document header or an executable code cell is interpreted as Quarto markdown. Quarto markdown inherits much of Pandoc’s markdown syntax, but uses its own parser. This means you can use familiar markdown syntax, though there are some differences from Pandoc. The rest of this chapter outlines the most useful Quarto markdown syntax.</p>
-<p>While we distinguish between executable code cells and markdown in the source document, this distinction disappears after rendering. When cells execute, their output becomes markdown and is treated identically to other markdown content. Executable code cells produce block-level markdown, so you can only use them where block elements are allowed. For example, as list items, inside fenced divs, or inside table cells. You cannot use code cells inline with text or inside section headings.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Check “uses its own parser”. I believe Quarto 1.x reads markdown with Pandoc’s markdown reader (plus Quarto’s own processing before and after), and the style guide says the same. Reword if that’s right.</p>
+</div>
+</div>
+<p>While we distinguish between executable code cells and markdown in the source document, this distinction disappears after rendering. When cells execute, their output becomes markdown and is treated identically to other markdown content. Executable code cells produce block-level markdown, so you can only use them where block elements are allowed: for example, as list items, inside fenced divs, or inside table cells. You cannot use code cells inline with text or inside section headings.</p>
 </section>
 <section id="sec-markdown-sections" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="sec-markdown-sections"><span class="header-section-number">9.2</span> Sections</h2>
@@ -731,13 +744,26 @@ Tip&nbsp;9.1: What are attributes?
 </div>
 <div class="callout-body-container callout-body">
 <p>Attributes are a way to add metadata to markdown elements, usually inside curly braces <code>{}</code> after the element. Attributes are used extensively in Quarto to control the behavior or appearance of many elements.</p>
-<p>The types of thing you can add as attributes include:</p>
+<p>The types of things you can add as attributes include:</p>
 <ul>
-<li>Identifiers (IDs), should be unique and start with <code>#</code></li>
+<li>Identifiers (IDs) start with <code>#</code> and should be unique</li>
 <li>Classes start with <code>.</code></li>
-<li>Key-value pairs use <code>key='value'</code> syntax.</li>
+<li>Key-value pairs use <code>key='value'</code> syntax</li>
 </ul>
 <p>The order of attributes matters: identifiers must come first, followed by classes, and then key-value pairs.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Check the claim that the order of attributes matters. Pandoc parses <code>{.cls #id key=v}</code> and <code>{key=v .c #i2}</code> the same as <code>{#id .cls key=v}</code> (tested with <code>quarto pandoc -t native</code>). If no Quarto feature depends on the order, say that identifier, classes, then key-value pairs is the conventional order instead.</p>
 </div>
 </div>
 </section>
@@ -753,11 +779,11 @@ Tip&nbsp;9.1: What are attributes?
 <section id="sec-markdown-text" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="sec-markdown-text"><span class="header-section-number">9.4</span> Text</h2>
 <p>Beyond plain text, <a href="#tbl-inline-text-elements" class="quarto-xref">Table&nbsp;<span>9.1</span></a> summarizes the most common things you want to put inside a paragraph or heading: formatted text, links, cross-references, citations, math and footnotes.</p>
-<p>These elements are called <strong>inline text elements</strong>, because they are used inline with text, inside what are called <strong>block elements</strong> like paragraphs and headings. You can also use them inside many of the other block-level elements discussed in this chapter like as list items, inside tables, and inside callouts.</p>
+<p>These elements are called <strong>inline text elements</strong>, because they are used inline with text, inside what are called <strong>block elements</strong> like paragraphs and headings. You can also use them inside many of the other block-level elements discussed in this chapter, like list items, tables, and callouts.</p>
 <div id="tbl-inline-text-elements" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inline-text-elements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9.1: Common syntax for inline text elements in Quarto markdown. TODO: Element column entries will span rows.
+Table&nbsp;9.1: Common syntax for inline text elements in Quarto markdown.
 </figcaption>
 <div aria-describedby="tbl-inline-text-elements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -823,8 +849,8 @@ Table&nbsp;9.1: Common syntax for inline text elements in Quarto markdown. TODO:
 </tr>
 <tr class="even">
 <td rowspan="2" style="text-align: left;"> <strong>Cross-references</strong> See <a href="#sec-crossreferences" class="quarto-xref"><span>Section 9.10</span></a></td>
-<td style="text-align: left;"><a href="#fig-elephant" class="quarto-xref">Figure&nbsp;<span>9.5</span></a></td>
-<td style="text-align: left;"><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>@fig-elephant</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></td>
+<td style="text-align: left;"><a href="#fig-cat" class="quarto-xref">Figure&nbsp;<span>9.5</span></a></td>
+<td style="text-align: left;"><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>@fig-cat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="#sec-authoring" class="quarto-xref"><span>Chapter 9</span></a></td>
@@ -869,7 +895,7 @@ Table&nbsp;9.1: Common syntax for inline text elements in Quarto markdown. TODO:
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>First item</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Second item</span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Third item</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The actual numbers you use doesn’t matter—Quarto will renumber the list automatically. You could use <code>1.</code> for every item if you prefer.</p>
+<p>The actual numbers you use don’t matter—Quarto will renumber the list automatically. You could use <code>1.</code> for every item if you prefer.</p>
 <p>List items can contain other block elements like paragraphs, code blocks, or even other lists. Subsequent elements should be indented to line up with the first non-space content after the list marker. <a href="#fig-nested-list" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> shows an example of a nested list, along with its rendered output.</p>
 <div id="fig-nested-list" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -925,7 +951,7 @@ Figure&nbsp;9.1: List syntax and its rendered output
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{.sql}</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="kw">table</span>;</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>We prefer the second syntax since it’s easier to add additional code block attributes. For example, you might add <code>filename</code> which adds a header with the filename above the code block as shown in <a href="#fig-code-block-with-filename" class="quarto-xref">Figure&nbsp;<span>9.2</span></a>.</p>
+<p>We prefer the second syntax since it’s easier to add additional code block attributes. For example, you might add <code>filename</code>, which adds a header with the filename above the code block as shown in <a href="#fig-code-block-with-filename" class="quarto-xref">Figure&nbsp;<span>9.2</span></a>.</p>
 <div id="fig-code-block-with-filename" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-code-block-with-filename-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -965,10 +991,23 @@ Figure&nbsp;9.2: Code block syntax and its rendered output
 <p>Specifying a language that isn’t supported will simply result in no syntax highlighting being applied.</p>
 </div>
 </div>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Check the command for listing supported languages: <code>--list-highlight-style</code> lists highlighting styles (themes); <code>quarto pandoc --list-highlight-languages</code> lists languages.</p>
+</div>
+</div>
 </section>
 <section id="sec-markdown-tables" class="level2" data-number="9.7">
 <h2 data-number="9.7" class="anchored" data-anchor-id="sec-markdown-tables"><span class="header-section-number">9.7</span> Tables</h2>
-<p>The simplest way to add a table to a Quarto document is to create a <strong>markdown pipe table</strong>, however cells in a markdown pipe table cannot contain block content like multiple paragraphs, code cells, or lists. To have cells with complicated cell contents, you can use an alternative syntax called <strong>list tables</strong>. You can also use <strong>HTML table syntax</strong>, regardless of your target format, to create tables in Quarto documents. You won’t usually write HTML syntax by hand, but it is a common output from computational packages that create tables.</p>
+<p>The simplest way to add a table to a Quarto document is to create a <strong>markdown pipe table</strong>; however, cells in a markdown pipe table cannot contain block content like multiple paragraphs, code cells, or lists. To have cells with complicated cell contents, you can use an alternative syntax called <strong>list tables</strong>. You can also use <strong>HTML table syntax</strong>, regardless of your target format, to create tables in Quarto documents. You won’t usually write HTML syntax by hand, but it is a common output from computational packages that create tables.</p>
 <p>Tables are so important in Quarto documents that we dedicate two chapters to them: <a href="figures-tables.html" class="quarto-xref"><span>Chapter 10</span></a> and <a href="computational-output.html" class="quarto-xref"><span>Chapter 11</span></a>.</p>
 <section id="sec-markdown-pipe-tables" class="level3" data-number="9.7.1">
 <h3 data-number="9.7.1" class="anchored" data-anchor-id="sec-markdown-pipe-tables"><span class="header-section-number">9.7.1</span> Markdown pipe tables</h3>
@@ -987,7 +1026,7 @@ Figure&nbsp;9.2: Code block syntax and its rendered output
 <span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>: Training performance {#tbl-perf}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div>
-<p><img src="images/markdown-tbl-perf.png" class="img-fluid figure-img" alt="Rendered markdown output shows a table titled 'Table 1: Training Performance', with three columns: 'Model', 'Accuracy', and 'Time'. The table has four rows."></p>
+<p><img src="images/markdown-tbl-perf.png" class="img-fluid figure-img" alt="Rendered markdown output shows a table captioned 'Table 1: Training performance', with three columns: 'Algorithm', 'Accuracy', and 'Time'. The rows are Random Forest (96.7%, 0.12s), Logistic Regression (81.2%, 0.08s), and Linear Regression (74.8%, 0.05s)."></p>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markdown-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -998,10 +1037,9 @@ Figure&nbsp;9.3: Markdown syntax and rendered output for a markdown pipe table
 </section>
 <section id="list-tables" class="level3" data-number="9.7.2">
 <h3 data-number="9.7.2" class="anchored" data-anchor-id="list-tables"><span class="header-section-number">9.7.2</span> List tables</h3>
-<p>TODO: Revisit this once the <code>list-tables</code> extension is bundled with Quarto. Specifically, where does the caption go.</p>
-<p>List tables use markdown list syntax to create tables where cells can contain multiple paragraphs, code cells, or lists. List tables need to be wrapped in a fenced div with the class <code>list-table</code>. Inside the div, each row is represented as list item, with each cell as an subitem.</p>
+<p>List tables use markdown list syntax to create tables where cells can contain multiple paragraphs, code cells, or lists. List tables need to be wrapped in a fenced div with the class <code>list-table</code>. Inside the div, each row is represented as a list item, with each cell as a subitem. To give the table a caption, add a paragraph inside the div, before or after the list. To make the table cross-referenceable, add an identifier that starts with <code>tbl-</code> to the div.</p>
 <p>For example, to create the same table content as <a href="#fig-markdown-table" class="quarto-xref">Figure&nbsp;<span>9.3</span></a> using a list table, you would include the following in your document:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>::: {#tbl-perf .list-table}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>::: {#tbl-perf .list-table header-rows=1}</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>Training performance </span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>- Algorithm</span>
@@ -1017,7 +1055,7 @@ Figure&nbsp;9.3: Markdown syntax and rendered output for a markdown pipe table
 <span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>74.8%</span>
 <span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>0.05s</span>
 <span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>To include more complicated content in cells, like code blocks or formulas, include them as you would in normal markdown, but maintain indentation for the list structure, and the required white space for the content type:</p>
+<p>To include more complicated content in cells, like code blocks or formulas, include them as you would in normal markdown, but maintain indentation for the list structure, and the required whitespace for the content type:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>::: {.list-table}</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>- Code</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Model for the mean</span>
@@ -1067,7 +1105,7 @@ Figure&nbsp;9.3: Markdown syntax and rendered output for a markdown pipe table
 <section id="sec-computational-table" class="level3" data-number="9.7.4">
 <h3 data-number="9.7.4" class="anchored" data-anchor-id="sec-computational-table"><span class="header-section-number">9.7.4</span> From a code cell</h3>
 <p>When the output from an executable code cell is a markdown or HTML table, it will be included in your Quarto document.</p>
-<p>To add an identifier and caption to the table use the code cell options <code>label</code> and <code>tbl-cap</code> respectively:</p>
+<p>To add an identifier and caption to the table, use the code cell options <code>label</code> and <code>tbl-cap</code> respectively:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{LANGUAGE}</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: tbl-example</span></span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="in">#| tbl-cap: "Caption"</span></span>
@@ -1097,7 +1135,7 @@ Figure&nbsp;9.3: Markdown syntax and rendered output for a markdown pipe table
 <h3 data-number="9.8.1" class="anchored" data-anchor-id="from-a-file"><span class="header-section-number">9.8.1</span> From a file</h3>
 <p>To include an image file in markdown you use the following syntax:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="al">![](path/to/image.png)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Where the path to the image is a path relative to the current document.</p>
+<p>The path to the image is relative to the current document.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1108,7 +1146,7 @@ Figure&nbsp;9.3: Markdown syntax and rendered output for a markdown pipe table
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If you preface the path with <code>/</code>, it is interpreted as a path relative to the project root. You’ll learn more about project structure in <a href="projects.html">Projects</a>.</p>
+<p>If you preface the path with <code>/</code>, it is interpreted as a path relative to the project root. You’ll learn more about project structure in <a href="projects.html" class="quarto-xref"><span>Chapter 15</span></a>.</p>
 </div>
 </div>
 <p>You can add a caption inside the square brackets, an identifier inside curly braces after the image path, and alternative text for accessibility in a <code>fig-alt</code> attribute:</p>
@@ -1117,7 +1155,7 @@ Figure&nbsp;9.3: Markdown syntax and rendered output for a markdown pipe table
 </section>
 <section id="sec-computational-figure" class="level3" data-number="9.8.2">
 <h3 data-number="9.8.2" class="anchored" data-anchor-id="sec-computational-figure"><span class="header-section-number">9.8.2</span> From a code cell</h3>
-<p>If the output from an executable code cell is an image, it will be automatically included in your document. To add an identifier, caption, or alternative text use the code cell options <code>label</code>, <code>fig-cap</code>, and <code>fig-alt</code> respectively:</p>
+<p>If the output from an executable code cell is an image, it will be automatically included in your document. To add an identifier, caption, or alternative text, use the code cell options <code>label</code>, <code>fig-cap</code>, and <code>fig-alt</code> respectively:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{LANGUAGE}</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: fig-quarto</span></span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: "Caption"</span></span>
@@ -1130,8 +1168,8 @@ Figure&nbsp;9.3: Markdown syntax and rendered output for a markdown pipe table
 <section id="sec-equations" class="level2" data-number="9.9">
 <h2 data-number="9.9" class="anchored" data-anchor-id="sec-equations"><span class="header-section-number">9.9</span> Mathematical equations</h2>
 <p>You can include formulas and equations in your document using <strong>TeX math</strong> syntax. TeX math is the notation originally developed for the TeX typesetting system. It’s now the de facto standard across technical writing tools—Wikipedia, scientific journals, Jupyter notebooks, and nearly every markdown processor understand it. If you’re new to TeX math, the <a href="https://en.wikibooks.org/wiki/LaTeX/Mathematics">LaTeX Wikibook’s Mathematics chapter</a> is a gentle tutorial. Not all TeX math constructs are supported, but most of the common ones are. The best way to know whether a particular construct is supported is to render and see.</p>
-<p>There are two ways to include math: <strong>inline math</strong>, using single <code>$</code>, appears within a line of text; while <strong>display math</strong>, using <code>$$</code> appears centered on its own line. <a href="#tbl-math-examples" class="quarto-xref">Table&nbsp;<span>9.2</span></a> shows examples of both.</p>
-<p>To number and cross-reference a display equation, add an identifier starting with <code>eq-</code>, see <a href="#sec-crossreferences" class="quarto-xref"><span>Section 9.10</span></a> for more details.</p>
+<p>There are two ways to include math: <strong>inline math</strong>, using single <code>$</code>, appears within a line of text, and <strong>display math</strong>, using <code>$$</code>, appears centered on its own line. <a href="#tbl-math-examples" class="quarto-xref">Table&nbsp;<span>9.2</span></a> shows examples of both.</p>
+<p>To number and cross-reference a display equation, add an identifier starting with <code>eq-</code>; see <a href="#sec-crossreferences" class="quarto-xref"><span>Section 9.10</span></a> for more details.</p>
 <div id="tbl-math-examples" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-math-examples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1214,7 +1252,7 @@ Figure&nbsp;9.4: Macro definitions in markdown and the rendered output
 </section>
 <section id="sec-theorems-proofs" class="level3" data-number="9.9.2">
 <h3 data-number="9.9.2" class="anchored" data-anchor-id="sec-theorems-proofs"><span class="header-section-number">9.9.2</span> Theorems and proofs</h3>
-<p>To get special styling for theorems, proofs, and related blocks, wrap the block in a fenced div with an identifier that uses the appropriate prefix, see <a href="#tbl-theorem-prefixes" class="quarto-xref">Table&nbsp;<span>9.3</span></a>. The block is numbered automatically and can be cross-referenced with <code>@</code>:</p>
+<p>To get special styling for theorems, proofs, and related blocks, wrap the block in a fenced div with an identifier that uses the appropriate prefix (<a href="#tbl-theorem-prefixes" class="quarto-xref">Table&nbsp;<span>9.3</span></a>). The block is numbered automatically and can be cross-referenced with <code>@</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>::: {#thm-pyth}</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pythagorean Theorem</span></span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>For a right triangle with legs $a$ and $b$ and hypotenuse $c$:</span>
@@ -1298,7 +1336,20 @@ Table&nbsp;9.3: Identifier prefixes for theorem-like and proof-like blocks.
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>Apply Markov's inequality to $(X - \mu)^2$.</span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The result is an unnumbered, non-cross-referenceable proof block. Similarly, <code>.remark</code> and <code>.solution</code> classes are available for unnumbered forms of <code>#rem</code> and <code>#sol</code>.</p>
+<p>The result is an unnumbered, non-cross-referenceable proof block. Similarly, <code>.remark</code> and <code>.solution</code> classes are available for unnumbered forms of <code>rem-</code> and <code>sol-</code> blocks.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Check that the <code>prf-</code> prefix isn’t supported under <code>format: pdf</code> (LaTeX) but is under <code>html</code> and <code>typst</code>, as the table and the paragraph above say.</p>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-crossreferences" class="level2" data-number="9.10">
@@ -1309,7 +1360,7 @@ Table&nbsp;9.3: Identifier prefixes for theorem-like and proof-like blocks.
 <li><p><strong>Add an identifier</strong> to the element you want to reference using an identifier that starts with a specific prefix.</p></li>
 <li><p><strong>Reference the element</strong> elsewhere in your document using <code>@</code> followed by the identifier.</p></li>
 </ol>
-<p><a href="#tbl-crossref-prefixes" class="quarto-xref">Table&nbsp;<span>9.4</span></a> give examples of common elements, their prefixes and an example of adding the identifier as an attribute. For computational outputs, like figures and tables generated from code cells, you add the identifier using the <code>label</code> code cell option. You can see an example for a table in <a href="#sec-computational-table" class="quarto-xref"><span>Section 9.7.4</span></a>, a figure in <a href="#sec-computational-figure" class="quarto-xref"><span>Section 9.8.2</span></a>, and many more details in <a href="figures-tables.html#sec-figtab-crossref" class="quarto-xref"><span>Section 10.2</span></a>.</p>
+<p><a href="#tbl-crossref-prefixes" class="quarto-xref">Table&nbsp;<span>9.4</span></a> gives examples of common elements, their prefixes and an example of adding the identifier as an attribute. For computational outputs, like figures and tables generated from code cells, you add the identifier using the <code>label</code> code cell option. You can see an example for a table in <a href="#sec-computational-table" class="quarto-xref"><span>Section 9.7.4</span></a>, a figure in <a href="#sec-computational-figure" class="quarto-xref"><span>Section 9.8.2</span></a>, and many more details in <a href="figures-tables.html#sec-figtab-crossref" class="quarto-xref"><span>Section 10.2</span></a>.</p>
 <div id="tbl-crossref-prefixes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-crossref-prefixes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1328,7 +1379,7 @@ Table&nbsp;9.4: Common cross-reference types
 <tr class="odd">
 <td style="text-align: left;">Figure</td>
 <td style="text-align: left;"><code>fig-</code></td>
-<td style="text-align: left;"><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Caption](image.png)</span>{#fig-elephant}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></td>
+<td style="text-align: left;"><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Caption](image.png)</span>{#fig-cat}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Table</td>
@@ -1367,7 +1418,7 @@ Table&nbsp;9.4: Common cross-reference types
 <span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Callouts</td>
+<td style="text-align: left;">Callout</td>
 <td style="text-align: left;"><code>nte-</code>, <code>tip-</code>, <code>wrn-</code>, <code>imp-</code>, <code>cau-</code></td>
 <td style="text-align: left;"><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>:::{#nte-df .callout-note}</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="fu">## Heading</span></span>
@@ -1398,23 +1449,23 @@ Table&nbsp;9.5: Examples of cross-reference syntax and their rendered output
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Basic reference</td>
-<td style="text-align: left;"><a href="#fig-elephant" class="quarto-xref">Figure&nbsp;<span>9.5</span></a></td>
-<td style="text-align: left;"><code>@fig-elephant</code></td>
+<td style="text-align: left;"><a href="#fig-cat" class="quarto-xref">Figure&nbsp;<span>9.5</span></a></td>
+<td style="text-align: left;"><code>@fig-cat</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Custom prefix</td>
-<td style="text-align: left;"><a href="#fig-elephant" class="quarto-xref">Fig&nbsp;<span>9.5</span></a></td>
-<td style="text-align: left;"><code>[Fig @fig-elephant]</code></td>
+<td style="text-align: left;"><a href="#fig-cat" class="quarto-xref">Fig&nbsp;<span>9.5</span></a></td>
+<td style="text-align: left;"><code>[Fig @fig-cat]</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Number only</td>
-<td style="text-align: left;"><a href="#fig-elephant" class="quarto-xref"><span>9.5</span></a></td>
-<td style="text-align: left;"><code>[-@fig-elephant]</code></td>
+<td style="text-align: left;"><a href="#fig-cat" class="quarto-xref"><span>9.5</span></a></td>
+<td style="text-align: left;"><code>[-@fig-cat]</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Multiple references</td>
-<td style="text-align: left;"><a href="#fig-elephant" class="quarto-xref">Figure&nbsp;<span>9.5</span></a>, <a href="#fig-panther" class="quarto-xref">Figure&nbsp;<span>9.6</span></a></td>
-<td style="text-align: left;"><code>[@fig-elephant; @fig-panther]</code></td>
+<td style="text-align: left;"><a href="#fig-cat" class="quarto-xref">Figure&nbsp;<span>9.5</span></a>, <a href="#fig-panther" class="quarto-xref">Figure&nbsp;<span>9.6</span></a></td>
+<td style="text-align: left;"><code>[@fig-cat; @fig-panther]</code></td>
 </tr>
 </tbody>
 </table>
@@ -1425,13 +1476,13 @@ Table&nbsp;9.5: Examples of cross-reference syntax and their rendered output
 <div class="rendered quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-elephant" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-cat" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-elephant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/elephant.png" class="img-fluid figure-img" style="width:25.0%">
+<div aria-describedby="fig-cat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/cat.png" class="img-fluid figure-img" style="width:25.0%">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-elephant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.5: Elephant
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.5: Cat
 </figcaption>
 </figure>
 </div>
@@ -1461,9 +1512,9 @@ Figure&nbsp;9.6: Panther
 <p>You can automatically generate citations and a bibliography in a number of styles. To do so you need:</p>
 <ol type="1">
 <li><p>A bibliographic data source, for example a BibLaTeX (<code>.bib</code>) or BibTeX (<code>.bibtex</code>) file.</p></li>
-<li><p>A quarto document formatted with citations (see <a href="#sec-citations">Citation Markdown</a>).</p></li>
+<li><p>A Quarto document with citations, written with the syntax in <a href="#tbl-citation-syntax" class="quarto-xref">Table&nbsp;<span>9.6</span></a>.</p></li>
 </ol>
-<p>Add a bibliography file to your document using the <code>bibliography</code> YAML metadata field. For example:</p>
+<p>Add a bibliography file to your document using the <code>bibliography</code> option in the document header. For example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"My Document"</span></span>
 <span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bibliography</span><span class="kw">:</span><span class="at"> references.bib</span></span>
@@ -1525,7 +1576,7 @@ Figure&nbsp;9.7: Automatically generated references section
 </figcaption>
 </figure>
 </div>
-<p>The appearance of the citations both inline and in the bibliography depends on the citation style as defined in a CSL file. By default, Quarto uses the <a href="https://chicagomanualofstyle.org/">Chicago Manual of Style</a> author-date format, but you can provide a custom CSL file using the <code>csl</code> option field in your document header, for example:</p>
+<p>The appearance of the citations both inline and in the bibliography depends on the citation style as defined in a CSL file. By default, Quarto uses the <a href="https://chicagomanualofstyle.org/">Chicago Manual of Style</a> author-date format, but you can provide a custom CSL file using the <code>csl</code> option in your document header, for example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"My Document"</span></span>
 <span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bibliography</span><span class="kw">:</span><span class="at"> references.bib</span></span>
@@ -1567,7 +1618,7 @@ Tip&nbsp;9.2: What’s in <code>references.bib</code>?
 <span id="cb58-18"><a href="#cb58-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>={https://r4ds.hadley.nz/}</span>
 <span id="cb58-19"><a href="#cb58-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>You can manage this file by hand, but usually you’ll use something to manage it for you. You could have a reference management tool of choice export to <code>.bib</code>. Or, in the visual editor (<a href="rendering.html#sec-visual-editor-positron" class="quarto-xref"><span>Section 2.2.5</span></a>, <a href="rendering.html#sec-visual-editor-rstudio" class="quarto-xref"><span>Section 2.3.5</span></a>), you can use the “Add Citation” button in the toolbar.</p>
+<p>You can manage this file by hand, but usually you’ll use something to manage it for you. You could have your reference management tool of choice export to <code>.bib</code>. Or, in the visual editor (<a href="rendering.html#sec-visual-editor-positron" class="quarto-xref"><span>Section 2.2.5</span></a>, <a href="rendering.html#sec-visual-editor-rstudio" class="quarto-xref"><span>Section 2.3.5</span></a>), you can use the “Add Citation” button in the toolbar.</p>
 </div>
 </div>
 <div class="callout callout-style-simple callout-note">
@@ -1583,18 +1634,18 @@ Tip&nbsp;9.2: What’s in <code>references.bib</code>?
 </section>
 <section id="sec-footnotes" class="level2" data-number="9.12">
 <h2 data-number="9.12" class="anchored" data-anchor-id="sec-footnotes"><span class="header-section-number">9.12</span> Footnotes</h2>
-<p>The simplest syntax for footnotes uses a carat (<code>^</code>) followed by the footnote contents:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>Here some text that needs a footnote.^<span class="co">[</span><span class="ot">Here is the footnote contents.</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The simplest syntax for footnotes uses a caret (<code>^</code>) followed by the footnote contents in square brackets:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>Here is some text that needs a footnote.^<span class="co">[</span><span class="ot">Here are the footnote contents.</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>However, for longer footnotes, or footnotes with multiple paragraphs, specify a footnote identifier and define the footnote contents elsewhere in the document, as shown in <a href="#fig-long-footnote" class="quarto-xref">Figure&nbsp;<span>9.8</span></a>.</p>
 <div id="fig-long-footnote" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-long-footnote-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode markdown code-overflow-wrap code-with-copy"><code class="sourceCode markdown"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>Here is some text that needs a long footnote.<span class="ot">[^longnote]</span></span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="ot">[^longnote]: </span>Here's the footnote contents with multiple blocks.</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="ot">[^longnote]: </span>Here are the footnote contents, with multiple blocks.</span>
 <span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="in">    Subsequent paragraphs are indented to show that they</span></span>
-<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>belong to the previous footnote.</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a><span class="in">    belong to the previous footnote.</span></span>
 <span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a><span class="in">    ```{.r}</span></span>
 <span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a><span class="in">    # Some code</span></span>
@@ -1617,8 +1668,8 @@ Figure&nbsp;9.8: Long footnote syntax and rendered output
 <h2 data-number="9.13" class="anchored" data-anchor-id="sec-fenced-divs"><span class="header-section-number">9.13</span> Fenced divs</h2>
 <p><strong>Fenced divs</strong> are a component that Quarto uses extensively to create block-level regions of content with specific behaviors or styles. For example:</p>
 <ul>
-<li>callout blocks (<a href="#sec-callouts" class="quarto-xref"><span>Section 9.14</span></a>) are specified as a fenced divs with a special class attribute,</li>
-<li>a two column panel layout (<a href="#sec-layout" class="quarto-xref"><span>Section 9.15</span></a>) is specified using a fenced div with a key-value attribute, and</li>
+<li>callout blocks (<a href="#sec-callouts" class="quarto-xref"><span>Section 9.14</span></a>) are specified as fenced divs with a special class attribute,</li>
+<li>a two-column panel layout (<a href="#sec-layout" class="quarto-xref"><span>Section 9.15</span></a>) is specified using a fenced div with a key-value attribute, and</li>
 <li>you can make an element cross-referenceable with an identifier attribute that starts with a special prefix.</li>
 </ul>
 <div class="callout callout-style-simple callout-tip callout-titled">
@@ -1652,7 +1703,7 @@ Figure&nbsp;9.8: Long footnote syntax and rendered output
 <span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>More content inside the top-level div</span>
 <span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>:::::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The number of colons used to open and close a fenced div do not need to match, but it can be useful to match them for readability.</p>
+<p>The number of colons used to open and close a fenced div does not need to match, but it can be useful to match them for readability.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1672,7 +1723,7 @@ Figure&nbsp;9.8: Long footnote syntax and rendered output
 </section>
 <section id="sec-callouts" class="level2" data-number="9.14">
 <h2 data-number="9.14" class="anchored" data-anchor-id="sec-callouts"><span class="header-section-number">9.14</span> Callouts</h2>
-<p>Callouts are special fenced divs with one of the callout classes: <code>.callout-note</code>, <code>.callout-tip</code>, <code>.callout-warning</code>, <code>.callout-caution</code>, or <code>.callout-important</code>. They are typeset across formats to set their contents apart from the main document text, see <a href="#fig-callout-note" class="quarto-xref">Figure&nbsp;<span>9.9</span></a>.</p>
+<p>Callouts are special fenced divs with one of the callout classes: <code>.callout-note</code>, <code>.callout-tip</code>, <code>.callout-warning</code>, <code>.callout-caution</code>, or <code>.callout-important</code>. They are typeset across formats to set their contents apart from the main document text (<a href="#fig-callout-note" class="quarto-xref">Figure&nbsp;<span>9.9</span></a>).</p>
 <div id="fig-callout-note" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-callout-note-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1762,7 +1813,7 @@ Figure&nbsp;9.9: Syntax and rendered output for a note callout
 <span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>::: {}</span>
-<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a>Content for the second column</span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a>Content for the second column.</span>
 <span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb67-9"><a href="#cb67-9" aria-hidden="true" tabindex="-1"></a>:::::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="rendered" style="text-align: left;">
@@ -1772,7 +1823,7 @@ Figure&nbsp;9.9: Syntax and rendered output for a note callout
 <p>Content for the first column.</p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<p>Content for the second column</p>
+<p>Content for the second column.</p>
 </div>
 </div>
 </div>
@@ -1840,11 +1891,24 @@ Figure&nbsp;9.12: Column page right syntax and rendered output
 <span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>These options work for both <code>format: html</code> and <code>format: typst</code>.</p>
+<div class="callout callout-style-simple callout-todo callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Todo</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>[MCR] Check that <code>citation-location: margin</code> and <code>cap-location: margin</code> work in <code>format: typst</code>, not only <code>reference-location: margin</code>.</p>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-raw-blocks" class="level2" data-number="9.16">
 <h2 data-number="9.16" class="anchored" data-anchor-id="sec-raw-blocks"><span class="header-section-number">9.16</span> Raw blocks</h2>
-<p>Occasionally, you may need to directly add format specific syntax to your document. Raw blocks provide a way to do this that protects their contents from being processed by Quarto, and omits them from formats where they aren’t relevant.</p>
+<p>Occasionally, you may need to directly add format-specific syntax to your document. Raw blocks provide a way to do this that protects their contents from being processed by Quarto, and omits them from formats where they aren’t relevant.</p>
 <p>A raw block begins with triple backticks followed by curly braces containing an equals sign (<code>=</code>) and the format name. For example, HTML has a <code>&lt;details&gt;</code> element that hides content until the reader clicks its summary, and there is no markdown syntax for it. A raw HTML block adds one to <code>html</code> output, and the block is left out of other formats:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
 <span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;details&gt;</span></span>
@@ -1856,8 +1920,8 @@ Figure&nbsp;9.12: Column page right syntax and rendered output
 </section>
 <section id="sec-shortcodes" class="level2" data-number="9.17">
 <h2 data-number="9.17" class="anchored" data-anchor-id="sec-shortcodes"><span class="header-section-number">9.17</span> Shortcodes</h2>
-<p>Shortcodes are special commands that are replaced with specific content when the document is rendered. The shortcode syntax uses double curly braces and angle brackets: <code>{{&lt; shortcode-name  &gt;}}</code>. The shortcode name can by followed by additional arguments or key-value pairs.</p>
-<p>As an example, the <code>meta</code> shortcode inserts values from the document metadata into your document. <a href="#fig-meta-shortcode" class="quarto-xref">Figure&nbsp;<span>9.13</span></a> illustrates how you might use it to extract text you commonly replace, into a document option you set in your header.</p>
+<p>Shortcodes are special commands that are replaced with specific content when the document is rendered. The shortcode syntax uses double curly braces and angle brackets: <code>{{&lt; shortcode-name  &gt;}}</code>. The shortcode name can be followed by additional arguments or key-value pairs.</p>
+<p>As an example, the <code>meta</code> shortcode inserts values from the document metadata into your document. <a href="#fig-meta-shortcode" class="quarto-xref">Figure&nbsp;<span>9.13</span></a> illustrates how you might use it to keep text that changes between documents, like a client name, in a document option you set in your header.</p>
 <div id="fig-meta-shortcode" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-meta-shortcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1882,7 +1946,7 @@ Figure&nbsp;9.13: Shortcode syntax and rendered output for the <code>meta</code>
 <p>The <code>include</code> shortcode lets you insert the contents of another file directly into your document. This is useful when you want to reuse content across multiple documents or break a large document into smaller, more manageable files.</p>
 <p>The basic syntax is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>{{&lt; include _content.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Where <code>_content.qmd</code> is the path to the file you want to include, relative to the current document. Files that contain content to include should be prefixed with an underscore (<code>_</code>) to ensure they are rendered on their own.</p>
+<p>Here, <code>_content.qmd</code> is the path to the file you want to include, relative to the current document. Files that contain content to include should be prefixed with an underscore (<code>_</code>) so that they aren’t rendered on their own.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1922,7 +1986,7 @@ Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for 
 <hr>
 <ol>
 <li id="fn1"><p>Content<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Here’s the footnote contents with multiple blocks.</p>
+<li id="fn2"><p>Here are the footnote contents, with multiple blocks.</p>
 <p>Subsequent paragraphs are indented to show that they belong to the previous footnote.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Some code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></li>
